@@ -1,0 +1,856 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-text);
+  --font-heading: var(--font-display);
+  --font-body: var(--font-text);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Marca Eggodia · Cinco mundos */
+  --color-carbon: var(--carbon);
+  --color-hondo: var(--hondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-alta: var(--superficie-alta);
+  --color-corona: var(--corona);
+  --color-cascaron: var(--cascaron);
+  --color-tinta: var(--tinta);
+  --color-sombra: var(--sombra);
+  --color-fuego: var(--fuego);
+  --color-carmesi: var(--carmesi);
+  --color-oceano: var(--oceano);
+  --color-lima: var(--lima);
+  --color-violeta: var(--violeta);
+  /* El acento del mundo que está en pantalla (lo mueve TinteMundos con GSAP) */
+  --color-acento: var(--acento);
+  --color-acento-suave: var(--acento-suave);
+}
+
+/* Escala tipográfica fluida (razón ~1.25) */
+@theme {
+  --text-fluid-sm: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
+  --text-fluid-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-fluid-lg: clamp(1.15rem, 1.08rem + 0.35vw, 1.35rem);
+  --text-fluid-xl: clamp(1.4rem, 1.25rem + 0.7vw, 1.85rem);
+  --text-fluid-2xl: clamp(1.9rem, 1.6rem + 1.4vw, 2.9rem);
+  --text-fluid-3xl: clamp(2.4rem, 1.9rem + 2.6vw, 4.4rem);
+  --text-fluid-4xl: clamp(2.8rem, 2rem + 4vw, 5.6rem);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  /* Base carbón: igual para todas las secciones */
+  --carbon: #17131f;
+  --hondo: #100d16;
+  --superficie: #221c2d;
+  --superficie-alta: #2b2438;
+  --sombra: #0a080e;
+  --cascaron: #fff4e3;
+  --corona: #ffc531;
+  --tinta: #2a1600;
+
+  /* Un acento por mundo del juego */
+  --fuego: #ff7a2f; /* Medieval */
+  --carmesi: #ef4b5c; /* Ajedrez */
+  --oceano: #2bb5e8; /* Pacífico */
+  --lima: #8bd448; /* Papel */
+  --violeta: #a77bff; /* Toons */
+  /* Colores de la interfaz del juego (paneles azules con borde de oro, barra de vida) */
+  --azul-juego: #141a3d;
+  --oro-juego: #f5b833;
+  --verde-vida: #49e03a;
+
+  --acento: #ff7a2f;
+  --acento-suave: rgb(255 122 47 / 20%);
+
+  --background: #17131f;
+  --foreground: #fff4e3;
+  --card: #221c2d;
+  --card-foreground: #fff4e3;
+  --popover: #100d16;
+  --popover-foreground: #fff4e3;
+  --primary: #ffc531;
+  --primary-foreground: #2a1600;
+  --secondary: #2b2438;
+  --secondary-foreground: #fff4e3;
+  --muted: #1d1826;
+  --muted-foreground: #cfc6d9;
+  --accent: #ff7a2f;
+  --accent-foreground: #17131f;
+  --destructive: #ef4b5c;
+  --border: rgb(255 244 227 / 12%);
+  --input: rgb(255 244 227 / 16%);
+  --ring: #ffc531;
+  --chart-1: #ffc531;
+  --chart-2: #2bb5e8;
+  --chart-3: #ff7a2f;
+  --chart-4: #8bd448;
+  --chart-5: #a77bff;
+  --radius: 0.875rem;
+  --sidebar: #100d16;
+  --sidebar-foreground: #fff4e3;
+  --sidebar-primary: #ffc531;
+  --sidebar-primary-foreground: #2a1600;
+  --sidebar-accent: #2b2438;
+  --sidebar-accent-foreground: #fff4e3;
+  --sidebar-border: rgb(255 244 227 / 12%);
+  --sidebar-ring: #ffc531;
+}
+
+/* La página es oscura siempre: .dark usa los mismos valores */
+.dark {
+  --background: #17131f;
+  --foreground: #fff4e3;
+  --card: #221c2d;
+  --card-foreground: #fff4e3;
+  --popover: #100d16;
+  --popover-foreground: #fff4e3;
+  --primary: #ffc531;
+  --primary-foreground: #2a1600;
+  --secondary: #2b2438;
+  --secondary-foreground: #fff4e3;
+  --muted: #1d1826;
+  --muted-foreground: #cfc6d9;
+  --accent: #ff7a2f;
+  --accent-foreground: #17131f;
+  --border: rgb(255 244 227 / 12%);
+  --input: rgb(255 244 227 / 16%);
+  --ring: #ffc531;
+}
+
+/* Registradas como color: así GSAP y las transiciones CSS las pueden interpolar. */
+@property --acento {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff7a2f;
+}
+@property --acento-suave {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgb(255 122 47 / 20%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-body antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    font-family: var(--font-text), "Trebuchet MS", sans-serif;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  /* Anillo de foco visible sobre el carbón, para todo lo enfocable */
+  :where(a, button, [role="button"], summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--corona);
+    color: #2a1600;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Piezas de la marca ---------- */
+@layer components {
+
+/* Botón del juego: grueso, con borde oscuro y sombra dura, como los del menú */
+.boton-juego {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 1rem;
+  border: 3px solid #2a1600;
+  background: linear-gradient(180deg, #ffd65c 0%, var(--corona) 55%, #f0a91c 100%);
+  color: #2a1600;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 5px 0 #2a1600,
+    inset 0 2px 0 rgb(255 255 255 / 55%);
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+.boton-juego:active {
+  transform: translateY(4px) scale(0.97);
+  box-shadow:
+    0 1px 0 #2a1600,
+    inset 0 2px 0 rgb(255 255 255 / 55%);
+}
+.boton-juego:focus-visible {
+  outline: 3px solid var(--cascaron);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .boton-juego:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 7px 0 #2a1600,
+      inset 0 2px 0 rgb(255 255 255 / 55%);
+  }
+}
+
+/* Botón secundario: la píldora azul con borde de oro de "MENÚ PRINCIPAL" en el juego */
+.boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: 3px solid var(--oro-juego);
+  background: linear-gradient(180deg, #1d2552 0%, var(--azul-juego) 60%, #0e1330 100%);
+  color: var(--oro-juego);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow:
+    0 0 0 2px var(--sombra),
+    0 5px 0 var(--sombra),
+    inset 0 0 12px rgb(255 197 49 / 22%);
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out);
+}
+.boton-secundario:active {
+  transform: translateY(3px) scale(0.97);
+  box-shadow:
+    0 0 0 2px var(--sombra),
+    0 2px 0 var(--sombra),
+    inset 0 0 12px rgb(255 197 49 / 22%);
+}
+.boton-secundario:focus-visible {
+  outline: 3px solid var(--cascaron);
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .boton-secundario:hover {
+    box-shadow:
+      0 0 0 2px var(--sombra),
+      0 5px 0 var(--sombra),
+      0 0 18px rgb(255 197 49 / 45%),
+      inset 0 0 16px rgb(255 197 49 / 35%);
+  }
+}
+
+/* Texto de título con contorno, como el logo */
+.titulo-contorno {
+  color: var(--cascaron);
+  text-shadow:
+    0 3px 0 var(--sombra),
+    0 0 36px var(--acento-suave);
+}
+
+}
+
+
+/* El Rey Huevo respira en su trono */
+@keyframes respirar {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.015, 0.985);
+  }
+}
+.respira {
+  animation: respirar 3.2s var(--ease-in-out) infinite;
+  transform-origin: 50% 100%;
+}
+
+/* Nubes de los escenarios */
+@keyframes nube {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(10%);
+  }
+}
+.nube {
+  animation: nube 18s var(--ease-in-out) infinite alternate;
+}
+
+/* Brillo del huevo del fondo */
+@keyframes latido {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+.latido {
+  animation: latido 2.8s var(--ease-in-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .respira,
+  .nube,
+  .latido {
+    animation: none;
+  }
+}
+/* TinteMundos marca .en-vista en la sección que está en pantalla; las demás no gastan cuadros. */
+.js .mundo:not(.en-vista) :is(.respira, .nube, .latido) {
+  animation-play-state: paused;
+}
+
+/* Inclinación 3D de las cartas (la mueve JS con variables) */
+.carta-3d {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 200ms var(--ease-out);
+  will-change: transform;
+}
+
+/* Texto de las páginas legales */
+.legal {
+  color: rgb(255 244 227 / 90%);
+  font-size: var(--text-fluid-base);
+  line-height: 1.7;
+}
+.legal h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--corona);
+  font-size: var(--text-fluid-xl);
+  font-weight: 700;
+}
+.legal p + p {
+  margin-top: 0.9rem;
+}
+.legal ul {
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.legal li {
+  margin-top: 0.5rem;
+}
+.legal li::marker {
+  color: var(--corona);
+}
+.legal a {
+  color: var(--acento);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal strong {
+  color: var(--cascaron);
+}
+
+/* Panel de pestaña que entra (mundos de Tropas) */
+@keyframes entra-panel {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.entra-panel[data-state="active"] {
+  animation: entra-panel 250ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes entra-panel-suave {
+    from {
+      opacity: 0;
+    }
+  }
+  .entra-panel[data-state="active"] {
+    animation-name: entra-panel-suave;
+  }
+}
+
+/* Texto que cambia junto con su imagen */
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+.aparece {
+  animation: aparece 200ms var(--ease-out);
+}
+
+/* ---------- Portada: espera oculta a GSAP ---------- */
+/* Solo con JS (clase .js puesta antes de pintar). Si GSAP no corre, a los 2.5s aparece igual. */
+@keyframes mostrar-si-falla {
+  to {
+    opacity: 1;
+    visibility: inherit;
+  }
+}
+.js .entra-portada {
+  opacity: 0;
+  visibility: hidden;
+  animation: mostrar-si-falla 0s 2.5s forwards;
+}
+
+/* ---------- Celular: que se sienta app, no página (mobile-native) ---------- */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  overflow-x: clip;
+}
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+button,
+[role="button"],
+.boton-juego,
+.boton-secundario {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Ficha de tropa al elegir otra carta */
+@keyframes entra-ficha {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.entra-ficha {
+  animation: entra-ficha 250ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .entra-ficha {
+    animation-name: aparece;
+  }
+}
+
+/* Filas deslizables en el celular sin barra de scroll visible */
+.sin-barra {
+  scrollbar-width: none;
+}
+.sin-barra::-webkit-scrollbar {
+  display: none;
+}
+/* La tira de miniaturas se queda dentro de la tarjeta y se desvanece en los bordes en vez de cortarse en seco. */
+.tira-desvanecida {
+  mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+
+/* ---------- Cinco mundos: piezas compartidas ---------- */
+@layer components {
+
+
+/* Grano sutil encima de todo, para que el carbón no se vea plano */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.96 0 0 0 0 0.89 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Cada sección: carbón con un halo grande y suave del color de su mundo */
+.mundo {
+  position: relative;
+  isolation: isolate;
+}
+.mundo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 42% at var(--halo-x, 85%) var(--halo-y, 18%), var(--acento-suave), transparent 72%),
+    radial-gradient(36% 30% at var(--halo2-x, 8%) var(--halo2-y, 92%), color-mix(in srgb, var(--acento-suave) 55%, transparent), transparent 75%);
+}
+
+/* Secciones con un mundo propio que el usuario elige (Tropas, Escenarios) */
+.acento-local {
+  transition:
+    --acento 300ms var(--ease-out),
+    --acento-suave 300ms var(--ease-out);
+}
+
+/* Marca de mundo sobre los títulos: rombo + raya del color del mundo */
+.marca-mundo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.marca-mundo::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  background: var(--acento);
+  box-shadow: 0 0 0 3px var(--acento-suave);
+}
+.marca-mundo::after {
+  content: "";
+  width: 3.5rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--acento), transparent);
+}
+
+/* Superficie elevada: borde fino, sombra dura del juego y una línea de acento arriba */
+.tarjeta {
+  position: relative;
+  border-radius: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--superficie);
+  box-shadow:
+    0 8px 0 var(--sombra),
+    0 28px 48px -20px rgb(0 0 0 / 70%);
+}
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  inset: -1px 1.25rem auto;
+  height: 3px;
+  border-radius: 0 0 999px 999px;
+  background: var(--acento);
+  pointer-events: none;
+}
+
+/* Grieta del color del mundo entre secciones (se dibuja con clip-path al llegar) */
+.grieta-mundo {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 18px;
+  width: 100%;
+  color: var(--acento);
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Flechas redondas de los selectores */
+/* display va en utilidades (flex) para que sm:hidden pueda ocultarlas */
+.boton-flecha {
+  border-radius: 999px;
+  border: 3px solid var(--sombra);
+  background: var(--cascaron);
+  color: var(--carbon);
+  box-shadow: 0 4px 0 var(--sombra);
+  transition: transform 150ms var(--ease-out);
+}
+.boton-flecha:active {
+  transform: scale(0.97);
+}
+
+}
+
+/* ---------- Interfaz del juego, dibujada en CSS ---------- */
+/* Fuera de @layer a propósito: así le gana a los estilos por defecto de las pestañas de shadcn. */
+
+/* Pestaña de mundo: la píldora con borde de color de las pestañas del editor (ESTILO, COLOR, ACCESORIO…).
+   Apagada: borde del mundo a media luz. Activa: borde encendido, brillo y fondo teñido del mundo. */
+.pestana-mundo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  border-radius: 999px;
+  border: 3px solid color-mix(in srgb, var(--pestana, var(--acento)) 50%, #0a080e);
+  background: linear-gradient(180deg, #1b2350 0%, var(--azul-juego) 65%, #0e1330 100%);
+  padding-inline: 1.1rem;
+  font-family: var(--font-display);
+  font-size: var(--text-fluid-base);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(255 244 227 / 80%);
+  box-shadow:
+    0 0 0 2px var(--sombra),
+    0 4px 0 var(--sombra);
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    box-shadow 150ms var(--ease-out);
+}
+.pestana-mundo:active {
+  transform: translateY(2px) scale(0.97);
+}
+.pestana-mundo[aria-pressed="true"],
+.pestana-mundo[data-state="active"] {
+  border-color: var(--pestana, var(--acento));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--pestana, var(--acento)) 34%, #1b2350) 0%,
+    color-mix(in srgb, var(--pestana, var(--acento)) 18%, var(--azul-juego)) 100%
+  );
+  color: var(--cascaron);
+  box-shadow:
+    0 0 0 2px var(--sombra),
+    0 4px 0 var(--sombra),
+    0 0 16px color-mix(in srgb, var(--pestana, var(--acento)) 55%, transparent),
+    inset 0 0 10px color-mix(in srgb, var(--pestana, var(--acento)) 45%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pestana-mundo:not([aria-pressed="true"]):not([data-state="active"]):hover {
+    border-color: var(--pestana, var(--acento));
+    color: var(--cascaron);
+  }
+}
+
+/* Barra de vida del huevo: borde rojo con dos capas negras y relleno verde, como arriba en la partida */
+.barra-vida {
+  position: relative;
+  display: block;
+  padding: 3px;
+  border-radius: 999px;
+  border: 2.5px solid var(--sombra);
+  background: linear-gradient(180deg, #ff9a4a 0%, #ec4a1c 45%, #a8200f 100%);
+  box-shadow: 0 3px 0 var(--sombra);
+}
+.barra-vida-pista {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 2px solid var(--sombra);
+  background: #0d0b10;
+}
+.barra-vida-relleno {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: linear-gradient(180deg, #9dff7e 0%, var(--verde-vida) 40%, #23a41a 100%);
+}
+.barra-vida-relleno[data-critica="true"] {
+  background: linear-gradient(180deg, #ffb27a 0%, var(--fuego) 45%, #c7320f 100%);
+}
+
+/* Panel azul con borde de oro (las ventanas del juego: ¡VICTORIA!, el editor, Datos) */
+.marco-oro {
+  position: relative;
+  border-radius: 1.25rem;
+  border: 3px solid var(--oro-juego);
+  background: linear-gradient(180deg, #1a2150 0%, var(--azul-juego) 55%, #0f1432 100%);
+  box-shadow:
+    0 0 0 3px var(--sombra),
+    0 8px 0 var(--sombra),
+    inset 0 0 18px rgb(245 184 51 / 18%),
+    0 28px 48px -20px rgb(0 0 0 / 70%);
+}
+
+/* Cartel con el nombre, como el de arriba de cada carta en el catálogo ("TANQUE") */
+.cartel-juego {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.6rem;
+  border: 2px solid var(--oro-juego);
+  background: linear-gradient(180deg, #3a1d0c, #24110a);
+  padding: 0.2rem 0.8rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cascaron);
+  box-shadow: 0 0 0 2px var(--sombra), 0 3px 0 var(--sombra);
+}
+
+/* Losa de piedra de los botones del menú (BATALLA, PRÁCTICA): la imagen del juego va de fondo y el texto
+   es texto de verdad encima, con el contorno grueso de las letras del juego. */
+.losa-juego {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+}
+/* Texto del botón encima de la losa: recto, centrado y legible. */
+.losa-juego .texto-losa {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4%;
+  padding-bottom: 3%;
+  font-size: 11.5cqi;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.texto-losa {
+  font-family: var(--font-text);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff7e6;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.11em #0f0808;
+  text-shadow: 0 0.08em 0 #0f0808, 0 0.14em 0.25em rgb(0 0 0 / 45%);
+}
+
+/* Celular del juego, acostado: bisel oscuro redondeado, cámara a la izquierda y la pantalla a 1650×738 */
+.telefono {
+  position: relative;
+  padding: clamp(6px, 1vw, 11px) clamp(12px, 2.2vw, 24px);
+  border-radius: clamp(18px, 3vw, 34px);
+  background: linear-gradient(160deg, #332b40 0%, #15111b 45%, #0b090f 100%);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 9%),
+    inset 0 -3px 0 rgb(0 0 0 / 45%),
+    0 0 0 3px var(--sombra),
+    0 12px 0 var(--sombra),
+    0 40px 80px -30px var(--acento-suave);
+}
+.telefono::before {
+  content: "";
+  position: absolute;
+  left: clamp(4px, 0.9vw, 10px);
+  top: 50%;
+  width: clamp(5px, 0.6vw, 8px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: #05040a;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 7%);
+}
+.telefono::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: 24%;
+  width: 14%;
+  height: 4px;
+  border-radius: 4px 4px 0 0;
+  background: #2b2436;
+}
+.telefono-pantalla {
+  position: relative;
+  aspect-ratio: 1650 / 738;
+  overflow: hidden;
+  border-radius: clamp(8px, 1.3vw, 16px);
+  background: #0a080e;
+}
+
+/* Botón de pausa/reproducir de los videos: redondo, borde de oro, como el de pausa de la partida */
+.boton-video {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 3px solid var(--oro-juego);
+  background: rgb(20 26 61 / 88%);
+  color: var(--cascaron);
+  box-shadow: 0 0 0 2px var(--sombra), 0 3px 0 var(--sombra);
+  transition:
+    transform 150ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+}
+.boton-video:active {
+  transform: scale(0.97);
+}
+.boton-video[data-grande="true"] {
+  inset: 0;
+  margin: auto;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+.boton-video[data-grande="false"] {
+  right: 0.5rem;
+  bottom: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+/* En pantallas con mouse el botón chico se asoma solo al pasar por encima o al enfocarlo */
+@media (hover: hover) and (pointer: fine) {
+  .video-juego .boton-video[data-grande="false"] {
+    opacity: 0;
+  }
+  .video-juego:hover .boton-video[data-grande="false"],
+  .video-juego .boton-video:focus-visible {
+    opacity: 1;
+  }
+}
+
+/* El video aparece sobre su póster cuando ya tiene cuadros */
+.video-juego video {
+  transition: opacity 300ms var(--ease-out);
+}

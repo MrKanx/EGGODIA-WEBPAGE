@@ -1,0 +1,13 @@
+# Dependencias y builds
+node_modules/
+.next/
+out/
+
+# Herramientas locales (capturas de QA, logs, configuración del asistente)
+.playwright-mcp/
+.dev.log
+*.log
+.claude/
+
+# Variables de entorno
+.env*

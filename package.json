@@ -1,0 +1,13 @@
+{
+  "name": "eggodia-webpage",
+  "private": true,
+  "description": "Página web de Eggodia. El proyecto Next.js está en site/; estos comandos lo corren desde la raíz.",
+  "scripts": {
+    "dev": "pnpm --dir site dev",
+    "build": "pnpm --dir site build",
+    "start": "pnpm --dir site start",
+    "lint": "pnpm --dir site lint",
+    "postinstall": "pnpm --dir site install"
+  },
+  "packageManager": "pnpm@11.10.0"
+}

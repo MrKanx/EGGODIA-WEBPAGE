@@ -11,13 +11,14 @@ export const metadata: Metadata = {
 
 const Correo = () => <a href={`mailto:${CORREO}`}>{CORREO}</a>;
 
-// Texto tomado de las páginas del servidor (Backend/Eggodia/Controllers/WebController.cs).
-// Si cambia lo que se guarda o se borra, actualizar los dos lugares.
+// Texto tomado de las páginas del servidor (Backend/Eggodia/Controllers/WebController.cs), al día con las del
+// 10 de diciembre de 2026. Si cambia lo que se guarda o se borra, actualizar los dos lugares y la fecha (FECHA_LEGAL).
 export default function Privacidad() {
   return (
     <PaginaLegal titulo="Política de privacidad">
       <p>
-        Esta política explica qué datos guarda Eggodia, para qué y cómo puedes borrarlos. El responsable es Eggodia (contacto:{" "}
+        Esta política explica qué datos guarda Eggodia, para qué y cómo puedes borrarlos. El responsable es el equipo de Eggodia
+        (contacto:{" "}
         <Correo />
         ).
       </p>
@@ -60,10 +61,15 @@ export default function Privacidad() {
         </li>
         <li>Para evitar trampas y abusos: revisar las partidas, avisar de cosas raras y suspender cuentas que hacen trampa.</li>
         <li>Para arreglar errores.</li>
+        <li>
+          Para mandarte a tu correo el código que pides con <strong>¿Olvidaste tu contraseña?</strong>. Solo ese correo, y solo
+          cuando lo pides.
+        </li>
       </ul>
       <p>
         No vendemos tus datos. Tus datos se guardan en el servidor del juego y no se comparten con nadie más, salvo que la ley lo
-        exija (los anuncios se explican abajo).
+        exija (los anuncios se explican abajo). Para mandar el correo con el código, tu correo y ese código pasan por el servicio
+        de envío de correos que usamos, que no los usa para nada más.
       </p>
 
       <h2>Anuncios</h2>
@@ -89,13 +95,16 @@ export default function Privacidad() {
       </p>
 
       <h2>Cuánto tiempo</h2>
-      <p>Lo de tu cuenta, mientras la tengas. Los registros de las partidas se borran solos a los 30 días.</p>
+      <p>
+        Lo de tu cuenta, mientras la tengas. Los registros de las partidas se borran solos a los 30 días. Los códigos para cambiar
+        la contraseña vencen a los 15 minutos y se borran al día siguiente.
+      </p>
 
       <h2>Cómo borrar tu cuenta</h2>
       <p>
         Desde el juego, o siguiendo <Link href="/borrar-cuenta">estos pasos</Link>. Se borra tu cuenta con todo lo suyo: compras,
         skins, amigos, bloqueos y denuncias, monedas y su historial, partidas, registros, anuncios vistos, reportes de errores,
-        avisos y sesiones. Solo quedan, sin tu nombre ni tu correo: las partidas en línea que ya terminaron (también son de tu
+        avisos, sesiones y códigos para cambiar la contraseña. Solo quedan, sin tu nombre ni tu correo: las partidas en línea que ya terminaron (también son de tu
         rival) y el uso de un código promocional que canjeaste (para que no se pueda volver a usar).
       </p>
 

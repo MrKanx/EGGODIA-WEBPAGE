@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import { Encabezado } from "@/components/encabezado";
 import { Pie } from "@/components/pie";
 
-export const FECHA_LEGAL = "21 de noviembre de 2026";
+/** La misma fecha que las páginas del servidor del juego (FECHA en Backend/Eggodia/Controllers/WebController.cs). */
+export const FECHA_LEGAL = "10 de diciembre de 2026";
 
 /** Envoltura de las páginas legales: mismo encabezado y pie que el inicio, texto cómodo de leer. */
 export function PaginaLegal({ titulo, fecha = true, children }: { titulo: string; fecha?: boolean; children: ReactNode }) {

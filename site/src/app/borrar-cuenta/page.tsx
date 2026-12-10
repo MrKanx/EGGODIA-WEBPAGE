@@ -12,6 +12,8 @@ export const metadata: Metadata = {
 const asunto = encodeURIComponent("Borrar mi cuenta de Eggodia");
 const cuerpo = encodeURIComponent("Hola, quiero borrar mi cuenta de Eggodia.\n\nMi nombre de jugador es: ");
 
+// Al día con las páginas del servidor del 10 de diciembre de 2026 (Backend/Eggodia/Controllers/WebController.cs:
+// /borrar-cuenta y /recuperar, el código por correo de "¿Olvidaste tu contraseña?").
 export default function BorrarCuenta() {
   return (
     <PaginaLegal titulo="Borrar tu cuenta de Eggodia" fecha={false}>
@@ -42,8 +44,12 @@ export default function BorrarCuenta() {
 
       <h2>¿Olvidaste tu contraseña?</h2>
       <p>
-        Escríbenos desde el correo de tu cuenta a <a href={`mailto:${CORREO}`}>{CORREO}</a>, con el nombre de tu jugador. Te
-        ayudamos a volver a entrar.
+        En el juego, en <strong>Iniciar sesión</strong>, toca <strong>¿Olvidaste tu contraseña?</strong> y escribe el correo de tu
+        cuenta: te llega un código de 6 números para ponerle una contraseña nueva. El código vence en 15 minutos. Si no lo ves,
+        revisa la carpeta de spam. Con la contraseña nueva ya puedes borrar tu cuenta desde el juego.
+      </p>
+      <p>
+        ¿No tienes acceso a ese correo? Escríbenos a <a href={`mailto:${CORREO}`}>{CORREO}</a>, con el nombre de tu jugador.
       </p>
     </PaginaLegal>
   );

@@ -8,7 +8,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/terminos" },
 };
 
-// Texto tomado de las páginas del servidor (Backend/Eggodia/Controllers/WebController.cs).
+// Texto tomado de las páginas del servidor (Backend/Eggodia/Controllers/WebController.cs), al día con las del
+// 10 de diciembre de 2026.
 export default function Terminos() {
   return (
     <PaginaLegal titulo="Términos de uso">

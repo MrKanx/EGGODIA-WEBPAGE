@@ -29,6 +29,10 @@ apoyarse en ella y, si cambió, corregir la nota.
 - **Sin secretos en el repositorio:** ni claves, ni contraseñas, ni tokens, ni `.env`. Tampoco datos personales del
   equipo (teléfonos, direcciones).
 - **Todo se prueba antes de darlo por hecho**, y al terminar se dice qué se probó y qué no.
+- **Los textos sobre el juego salen del repositorio del juego** (lo pidió el usuario el 2026-12-10), con sus mismas
+  palabras: la ficha de Google Play (`Despliegue/GOOGLE-PLAY.md`), las guías del juego (`*.Guia.cs`,
+  `MenuPrincipal.Guias.cs`) y su `CLAUDE.md`. En el juego se habla de energía (3 por turno), tropas por tipo (Táctico,
+  Asesino, Coloso), ardides, mazo de 8 tropas y 6 ardides, y el huevo. **No "elementos"** ni "elixir".
 
 ## Estructura
 
@@ -106,11 +110,23 @@ apoyarse en ella y, si cambió, corregir la nota.
   → Change visibility. Después, revisar que Netlify siga construyendo.
 - `site/README.md` es el de create-next-app, en inglés.
 - De vez en cuando, `pnpm audit` desde `site/` (el 2026-12-10 quedó en cero, ver el Historial).
+- La sección Tropas de la portada (`tropas.tsx`) muestra "Elemento: …" debajo de cada nombre (de `datos.ts`). El
+  usuario dijo el 2026-12-10 que "eso de elementos no va" (sobre el pie) y el constructor del juego muestra el tipo
+  en vez de los elementos. Falta que diga si esa línea también se quita. Además, `datos.ts` tiene "Militar", que no
+  está en la cadena de ventajas de `Frontend/reglas/Combate.cs`.
 
 ## Historial (lo más nuevo arriba)
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+
+- **2026-12-10, el pie, tercera vez** (Jeremy: "no son elementos, accede a la repo del juego para que puedas hacer bien
+  los textos, eso de elementos no va, te dije que quites lo de hecho en Ecuador"). La versión de abajo estaba mal: hablaba
+  de elementos y dejaba "Hecho en Ecuador". Ahora dice "Cada turno tienes 3 de energía para jugar tropas y ardides.
+  Defiende tu huevo y rompe el del rival." (`pie.tsx`). Datos sacados del juego: `ENERGIA_MAXIMA = 3`, "fija" y se
+  repone cada turno (`Campo1.cs`); "rompe el huevo rival" es de la ficha de Google Play. Se agregó la regla de los
+  textos (arriba, en "Reglas"). Probado: `pnpm build` y `pnpm lint`; visto en Chrome headless a 375 px (dos líneas) y a
+  1280 px (tres).
 
 - **2026-12-10, el pie otra vez** (Jeremy: "no quitaste lo de 'Cartas, tres carriles y un huevo que defender…' y algo
   como sistema de elixir y elementos"). Ahora dice "Administra tu energía y saca ventaja de los elementos. Hecho en

@@ -112,6 +112,14 @@ apoyarse en ella y, si cambió, corregir la nota.
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
 
+- **2026-12-10, el pie otra vez** (Jeremy: "no quitaste lo de 'Cartas, tres carriles y un huevo que defender…' y algo
+  como sistema de elixir y elementos"). Ahora dice "Administra tu energía y saca ventaja de los elementos. Hecho en
+  Ecuador por un equipo pequeño." (`pie.tsx`). Dice "energía" y no "elixir" porque así se llama en el juego (no hay
+  "elixir" en su código) y "elixir" es la palabra de Clash Royale. Los elementos sí cuentan en la batalla:
+  `Frontend/reglas/Combate.cs`, fuego → naturaleza → metal → sombra → agua → fuego, ×1,25 con ventaja y ×0,80 en
+  contra, usado en `Campo1.Combate.cs`. Probado: `pnpm build` y `pnpm lint`; visto en Chrome headless a 375 px y a
+  1280 px (tres líneas).
+
 - **2026-12-10, fuera "Android 7 o superior"** (Jeremy: "quítalo"). El juego sí pide Android 7 (`minSdk 24` en
   `Frontend/export_presets.cfg`), pero Google Play ya muestra si el celular es compatible. Se quitó del botón de la
   portada (`boton-play.tsx`) y de `descargas-eggodia` (`62c24bf`, la línea de abajo de las dos insignias quedó en

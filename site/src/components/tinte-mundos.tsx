@@ -1,33 +1,30 @@
 "use client";
 
 import { gsap, ScrollTrigger, useGSAP, CONDICIONES } from "@/lib/gsap";
-import { colorMundo, colorSuave, EVENTO_MUNDO } from "@/lib/mundos";
+import { EVENTO_MUNDO } from "@/lib/mundos";
 
 /**
- * Tiñe la página con el color del mundo de la sección que cruza el centro de la pantalla.
- * Mueve --acento y --acento-suave en <html>; halos, rayas, chips y anillos de foco lo leen.
+ * Pasa el color del mundo de la sección que cruza el centro de la pantalla al encabezado.
+ * (Cada sección pinta sus halos, rayas, chips y anillos de foco con su propio --acento, fijo en CSS.)
  * También revela los títulos (data-revela) y dibuja las grietas entre secciones (data-grieta).
  * Va montado una sola vez en la página de inicio.
  */
 export function TinteMundos() {
   useGSAP(() => {
-    const raiz = document.documentElement;
     const mm = gsap.matchMedia();
 
     mm.add(CONDICIONES, (ctx) => {
       const { reducido } = ctx.conditions as { reducido: boolean };
       let activa: HTMLElement | null = null;
 
-      // El cambio de color se queda también con movimiento reducido: no mueve nada, solo tiñe.
+      // Cada sección ya trae su color en CSS ([data-mundo] en globals.css). Aquí solo se avisa al encabezado
+      // (data-tinte, con fundido por la transition de su borde).
+      // Rendimiento: antes --acento se animaba en <html> y cada cuadro recalculaba ~1000 elementos;
+      // ahora un cambio de mundo toca un atributo del encabezado y nada más. Funciona igual con movimiento reducido.
+      const encabezado = document.querySelector<HTMLElement>("header");
       const tenir = (seccion: HTMLElement) => {
-        const color = colorMundo(seccion.dataset.mundo);
-        gsap.to(raiz, {
-          "--acento": color,
-          "--acento-suave": colorSuave(color),
-          duration: reducido ? 0.3 : 0.6,
-          ease: "salida",
-          overwrite: "auto",
-        });
+        const mundo = seccion.dataset.mundo ?? "medieval";
+        if (encabezado && encabezado.dataset.tinte !== mundo) encabezado.dataset.tinte = mundo;
       };
 
       gsap.utils.toArray<HTMLElement>("[data-mundo]").forEach((seccion) => {
@@ -40,14 +37,14 @@ export function TinteMundos() {
           onToggle: (self) => {
             if (!self.isActive) return;
             activa = seccion;
-            ctx.add(() => tenir(seccion));
+            tenir(seccion);
           },
         });
       });
 
       // Tropas y Escenarios avisan cuando el usuario elige otro mundo.
       const alCambiar = (e: Event) => {
-        if (e.target === activa && activa) ctx.add(() => tenir(activa as HTMLElement));
+        if (e.target === activa && activa) tenir(activa);
       };
       document.addEventListener(EVENTO_MUNDO, alCambiar);
 
@@ -97,8 +94,7 @@ export function TinteMundos() {
         vigia.disconnect();
         window.clearTimeout(espera);
         document.removeEventListener(EVENTO_MUNDO, alCambiar);
-        raiz.style.removeProperty("--acento");
-        raiz.style.removeProperty("--acento-suave");
+        if (encabezado) delete encabezado.dataset.tinte;
       };
     });
   });

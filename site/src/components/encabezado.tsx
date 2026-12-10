@@ -8,6 +8,7 @@ import { Menu } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { DESCARGA_URL } from "@/lib/datos";
+import { pausarScroll } from "@/lib/scroll";
 
 const ENLACES = [
   { href: "/#como-se-juega", texto: "Cómo se juega" },
@@ -35,7 +36,7 @@ export function Encabezado() {
       className={cn(
         "fixed inset-x-0 top-0 z-40 border-b pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow,border-color] duration-200 ease-[var(--ease-out)]",
         conFondo
-          ? "border-acento/30 bg-hondo/90 shadow-[0_6px_24px_rgb(0_0_0/45%)] backdrop-blur-md"
+          ? "border-acento/30 bg-hondo shadow-[0_6px_24px_rgb(0_0_0/45%)]"
           : "border-transparent bg-transparent",
       )}
     >
@@ -69,7 +70,8 @@ export function Encabezado() {
           </a>
         </div>
 
-        <Sheet>
+        {/* Con el menú abierto, la página de atrás no se desplaza */}
+        <Sheet onOpenChange={pausarScroll}>
           <SheetTrigger
             aria-label="Abrir menú"
             className="inline-flex size-11 items-center justify-center rounded-xl border-2 border-cascaron/25 text-cascaron transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.97] lg:hidden"

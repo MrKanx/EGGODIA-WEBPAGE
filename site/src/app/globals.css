@@ -174,13 +174,53 @@
   initial-value: rgb(255 122 47 / 20%);
 }
 
+/* Cada sección lleva fijo el color de su mundo (los mismos de src/lib/mundos.ts).
+   Rendimiento: antes el color se animaba en <html> y cada cambio recalculaba ~1000 elementos mientras se
+   hacía scroll. Ahora es CSS fijo: cero trabajo al desplazarse. Tropas y Escenarios lo cambian con style. */
+/* data-tinte: el encabezado toma el mundo de la sección que cruza el centro (lo pone TinteMundos);
+   como su borde tiene transition, el cambio se ve como un fundido y solo toca al encabezado. */
+[data-mundo="medieval"],
+[data-tinte="medieval"] {
+  --acento: #ff7a2f;
+  --acento-suave: rgb(255 122 47 / 20%);
+}
+[data-mundo="ajedrez"],
+[data-tinte="ajedrez"] {
+  --acento: #ef4b5c;
+  --acento-suave: rgb(239 75 92 / 20%);
+}
+[data-mundo="pacifico"],
+[data-mundo="digital"],
+[data-tinte="pacifico"],
+[data-tinte="digital"] {
+  --acento: #2bb5e8;
+  --acento-suave: rgb(43 181 232 / 20%);
+}
+[data-mundo="papel"],
+[data-mundo="papeleo"],
+[data-tinte="papel"],
+[data-tinte="papeleo"] {
+  --acento: #8bd448;
+  --acento-suave: rgb(139 212 72 / 20%);
+}
+[data-mundo="toons"],
+[data-tinte="toons"] {
+  --acento: #a77bff;
+  --acento-suave: rgb(167 123 255 / 20%);
+}
+[data-mundo="corona"],
+[data-tinte="corona"] {
+  --acento: #ffc531;
+  --acento-suave: rgb(255 197 49 / 20%);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   html {
     @apply font-body antialiased;
-    scroll-behavior: smooth;
+    /* Sin scroll-behavior: smooth: el scroll suave lo hace Lenis (ScrollSuave) y los dos juntos pelean. */
     scroll-padding-top: 5rem;
   }
   body {
@@ -211,9 +251,36 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* ---------- Barra de scroll: pista carbón y pulgar dorado, como el botón de Descargar ---------- */
+/* Chrome, Edge y Safari: barra a medida (pulgar redondeado con borde, como las píldoras del juego). */
+html::-webkit-scrollbar {
+  width: 14px;
+}
+html::-webkit-scrollbar-track {
+  background: var(--hondo);
+  box-shadow: inset 1px 0 0 rgb(255 244 227 / 6%);
+}
+html::-webkit-scrollbar-thumb {
+  min-height: 48px;
+  border-radius: 999px;
+  /* El borde del color del fondo separa el pulgar de la pista sin achicar la zona que se puede agarrar */
+  border: 3px solid var(--hondo);
+  background: linear-gradient(180deg, #ffd65c, var(--corona) 55%, #f0a91c);
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ffe08a, #ffd65c 55%, var(--corona));
+}
+html::-webkit-scrollbar-thumb:active {
+  background: var(--corona);
+}
+html::-webkit-scrollbar-corner {
+  background: var(--hondo);
+}
+/* Firefox no tiene los pseudo-elementos: usa los colores estándar. */
+@supports not selector(::-webkit-scrollbar) {
   html {
-    scroll-behavior: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--corona) var(--hondo);
   }
 }
 
@@ -522,6 +589,9 @@ body::after {
   z-index: 70;
   pointer-events: none;
   opacity: 0.06;
+  /* Capa propia en la GPU: el ruido se dibuja una vez y al hacer scroll solo se compone, no se repinta. */
+  transform: translateZ(0);
+  will-change: transform;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.96 0 0 0 0 0.89 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 

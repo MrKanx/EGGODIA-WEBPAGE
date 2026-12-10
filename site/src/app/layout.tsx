@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Almendra, Fredoka } from "next/font/google";
 import "./globals.css";
+import { ProtegerArte } from "@/components/proteger-arte";
 import { ScrollSuave } from "@/components/scroll-suave";
 
 const almendra = Almendra({
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <script> ahí React no podía hidratar la página (error #418). En <head> solo quedan metadatos. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <ScrollSuave />
+        <ProtegerArte />
         {children}
       </body>
     </html>

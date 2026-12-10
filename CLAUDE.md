@@ -91,7 +91,6 @@ apoyarse en ella y, si cambió, corregir la nota.
   - aquí, en `site/scripts/descargar-encabezado.html`, los dos `<a class="eg-barra__boton">`; después
     `pnpm sincronizar-descargas`;
   - en la portada, el texto de `boton-play.tsx` y del menú del celular (`encabezado.tsx`).
-- El pie de `descargas-eggodia` enlaza la privacidad y los términos de `api.eggodia.com`, no los de `eggodia.com`.
 - La barra de `/descargar` (`site/scripts/descargar-encabezado.html`) es una copia a mano del menú de
   `encabezado.tsx` y ya se desfasó: le falta "Tu huevo".
 - Hay contenido repetido: `/descargar` vuelve a contar lo que ya cuenta la portada (batalla, huevo, tienda, mazo),
@@ -110,15 +109,25 @@ apoyarse en ella y, si cambió, corregir la nota.
   → Change visibility. Después, revisar que Netlify siga construyendo.
 - `site/README.md` es el de create-next-app, en inglés.
 - De vez en cuando, `pnpm audit` desde `site/` (el 2026-12-10 quedó en cero, ver el Historial).
-- La sección Tropas de la portada (`tropas.tsx`) muestra "Elemento: …" debajo de cada nombre (de `datos.ts`). El
-  usuario dijo el 2026-12-10 que "eso de elementos no va" (sobre el pie) y el constructor del juego muestra el tipo
-  en vez de los elementos. Falta que diga si esa línea también se quita. Además, `datos.ts` tiene "Militar", que no
-  está en la cadena de ventajas de `Frontend/reglas/Combate.cs`.
+- `datos.ts` todavía guarda el `elemento` de cada tropa, aunque la página ya no lo muestra. Se puede borrar.
 
 ## Historial (lo más nuevo arriba)
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+
+- **2026-12-10, tipos en vez de elementos, el pie y los enlaces legales de `/descargar`** (Jeremy: "cuando le doy a
+  descarga y entro a términos y privacidad, abre otra extensión de una web vieja… api.eggodia.com… déjalo con la
+  estructura que tenemos", "los elementos quita y cámbialos por tipos Táctico, Asesino o Coloso", "quita lo del
+  elixir"; lo de la tilde en `/terminos` lo pidió y después dijo "olvida lo de la tilde": no se hizo).
+  - `descargas-eggodia` (`0547964`): el pie enlaza `https://eggodia.com/privacidad` y `/terminos`, en la misma
+    pestaña. Sincronizado.
+  - Sección Tropas (`tropas.tsx`): "Elemento: …" pasó a "Tipo: …". Se quitó el cartel del tipo que iba más abajo,
+    porque quedaba repetido. Solo queda la línea de "Habilidad lista…" cuando la tropa la tiene.
+  - Pie: quedó solo "Defiende tu huevo y rompe el del rival." (sin la energía).
+  - Probado: `pnpm build` de los dos y `pnpm lint`; en Chrome headless, la ficha del Tiburón (pasiva: solo el tipo) a
+    375 y 1280 px, el pie, y los enlaces del pie de `/descargar`. En Chrome, el Calamar Gigante: "Tipo: Coloso" y
+    "Habilidad lista en 4 turnos". "Elemento" ya no aparece en la portada.
 
 - **2026-12-10, el pie, tercera vez** (Jeremy: "no son elementos, accede a la repo del juego para que puedas hacer bien
   los textos, eso de elementos no va, te dije que quites lo de hecho en Ecuador"). La versión de abajo estaba mal: hablaba

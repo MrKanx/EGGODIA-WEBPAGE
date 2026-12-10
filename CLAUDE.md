@@ -88,6 +88,11 @@ apoyarse en ella y, si cambió, corregir la nota.
     `pnpm sincronizar-descargas`;
   - en la portada, el texto de `boton-play.tsx` y del menú del celular (`encabezado.tsx`).
 - El pie de `descargas-eggodia` enlaza la privacidad y los términos de `api.eggodia.com`, no los de `eggodia.com`.
+- La barra de `/descargar` (`site/scripts/descargar-encabezado.html`) es una copia a mano del menú de
+  `encabezado.tsx` y ya se desfasó: le falta "Tu huevo".
+- Hay contenido repetido: `/descargar` vuelve a contar lo que ya cuenta la portada (batalla, huevo, tienda, mazo),
+  con otros videos, y en otro repositorio. Las páginas legales están en dos lugares (aquí y en `api.eggodia.com`).
+  Falta que el equipo decida si `/descargar` se queda; se le propuso al usuario el 2026-12-10.
 - En Netlify, `https://eggodia.com/descargar` redirige (301) a `/descargar/`, que carga bien. Se vio el 2026-12-10;
   no se sabe desde cuándo. `next.config.ts` busca la dirección sin la barra.
 - `/borrar-cuenta` no tiene el formulario (correo y contraseña) que sí tiene `api.eggodia.com/borrar-cuenta`: desde
@@ -106,6 +111,12 @@ apoyarse en ella y, si cambió, corregir la nota.
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+
+- **2026-12-10, fuera "Android 7 o superior"** (Jeremy: "quítalo"). El juego sí pide Android 7 (`minSdk 24` en
+  `Frontend/export_presets.cfg`), pero Google Play ya muestra si el celular es compatible. Se quitó del botón de la
+  portada (`boton-play.tsx`) y de `descargas-eggodia` (`62c24bf`, la línea de abajo de las dos insignias quedó en
+  "Próximamente en Google Play."); sincronizado. Probado: `pnpm build` de los dos y `pnpm lint`; el botón visto a 375
+  px (dos líneas) y a 1280 px (una), y la insignia de `/descargar` a 375 px, en Chrome headless.
 
 - **2026-12-10, `pnpm audit`** (Jeremy: "actualiza shadcn y vuelve a correr pnpm audit"). Antes, `pnpm audit --prod`
   daba 5 avisos (1 crítico, 2 altos, 2 moderados) de `cross-spawn` y `minimatch`, que venían de la herramienta

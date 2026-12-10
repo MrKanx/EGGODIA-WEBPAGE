@@ -6,6 +6,11 @@
   command = "pnpm run build"
   publish = ".next"
 
+# Declarado a mano: Netlify no lo activaba solo y subía .next en bruto (0 funciones, todo daba 404).
+# Está también en site/package.json (devDependencies) para fijar la versión.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
 [build.environment]
   # Next 16 pide Node 20.9 o más nuevo.
   NODE_VERSION = "22"

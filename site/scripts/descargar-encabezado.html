@@ -1,0 +1,377 @@
+<!-- Barra de navegación de eggodia.com: la inserta scripts/sincronizar-descargas.mjs
+     al inicio de <body> de la página de descargas, para volver al sitio principal. -->
+<style>
+  .eg-barra {
+    --eg-hondo: #100d16;
+    --eg-cascaron: #fff4e3;
+    --eg-acento: #ff7a2f;
+    --eg-corona: #ffc531;
+    --eg-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --eg-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top);
+    background:
+      radial-gradient(60% 140% at 50% 0%, rgb(255 197 49 / 9%), transparent 70%),
+      linear-gradient(180deg, #1a1424 0%, var(--eg-hondo) 100%);
+    box-shadow: 0 10px 30px rgb(0 0 0 / 40%);
+    font-family: "Fredoka", system-ui, sans-serif;
+    transition: transform 300ms var(--eg-ease-out);
+  }
+  /* Línea dorada abajo, más intensa al centro */
+  .eg-barra::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgb(255 197 49 / 75%) 30%, var(--eg-acento) 50%, rgb(255 197 49 / 75%) 70%, transparent);
+    pointer-events: none;
+  }
+  /* Al bajar se esconde; al subir vuelve */
+  .eg-barra.eg-oculta { transform: translateY(-100%); }
+
+  .eg-barra__nav {
+    max-width: 80rem;
+    margin: 0 auto;
+    height: 64px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  /* ---------- Logo ---------- */
+  .eg-barra__logo { display: block; border-radius: 10px; flex-shrink: 0; }
+  .eg-barra__logo img {
+    height: 40px;
+    width: auto;
+    filter: drop-shadow(0 3px 0 rgb(0 0 0 / 45%));
+    transition: transform 200ms var(--eg-ease-out);
+  }
+  .eg-barra__logo:active img { transform: scale(0.97); }
+
+  /* ---------- Enlaces (escritorio) ---------- */
+  .eg-barra__enlaces { position: relative; display: none; }
+  .eg-barra__enlaces ul { display: flex; gap: 2px; list-style: none; }
+  .eg-barra__enlaces a {
+    display: block;
+    padding: 9px 14px;
+    border-radius: 999px;
+    color: rgb(255 244 227 / 82%);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  /* Copia de la lista con el estilo "activo", recortada sobre el enlace señalado.
+     Fondo y texto cambian juntos porque es un solo elemento que se revela. */
+  .eg-barra__pildora {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    clip-path: inset(0 100% 0 0 round 999px);
+    transition: clip-path 250ms var(--eg-ease-in-out);
+    /* El fondo va en toda la copia (no en cada enlace) para que el recorte sea una sola píldora */
+    background: linear-gradient(180deg, #ffe08a 0%, var(--eg-corona) 100%);
+    box-shadow: inset 0 -2px 0 rgb(42 22 0 / 25%);
+  }
+  .eg-barra__pildora a { color: #2a1600; }
+  .eg-barra__enlaces > ul a:focus-visible { outline: 3px solid var(--eg-acento); outline-offset: 2px; }
+
+  /* ---------- Botón de Google Play ---------- */
+  .eg-barra__boton {
+    position: relative;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 6px 18px 6px 12px;
+    border-radius: 16px;
+    border: 3px solid #2a1600;
+    background: linear-gradient(180deg, #ffd65c 0%, var(--eg-corona) 55%, #f0a91c 100%);
+    color: #2a1600;
+    text-decoration: none;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 5px 0 #2a1600, inset 0 2px 0 rgb(255 255 255 / 55%);
+    transition: transform 160ms var(--eg-ease-out), box-shadow 160ms var(--eg-ease-out);
+  }
+  .eg-barra__boton svg { width: 26px; height: 26px; flex-shrink: 0; }
+  .eg-barra__boton span { display: flex; flex-direction: column; line-height: 1.05; }
+  .eg-barra__boton small { font-size: 11px; font-weight: 500; opacity: 0.8; letter-spacing: 0.04em; text-transform: uppercase; }
+  .eg-barra__boton strong { font-size: 17px; font-weight: 700; }
+  /* Destello que cruza el botón al pasar el mouse */
+  .eg-barra__boton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 55%) 50%, transparent 65%);
+    transform: translateX(-110%);
+    pointer-events: none;
+  }
+  .eg-barra__boton:active {
+    transform: translateY(4px) scale(0.97);
+    box-shadow: 0 1px 0 #2a1600, inset 0 2px 0 rgb(255 255 255 / 55%);
+  }
+  .eg-barra__boton:focus-visible,
+  .eg-barra__logo:focus-visible,
+  .eg-barra__menu:focus-visible,
+  .eg-barra__panel a:focus-visible { outline: 3px solid var(--eg-cascaron); outline-offset: 3px; }
+
+  /* ---------- Menú del celular ---------- */
+  .eg-barra__menu {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 2px solid rgb(255 244 227 / 22%);
+    background: rgb(255 244 227 / 4%);
+    cursor: pointer;
+    transition: transform 150ms var(--eg-ease-out), border-color 200ms ease;
+  }
+  .eg-barra__menu:active { transform: scale(0.97); }
+  .eg-barra__menu[aria-expanded="true"] { border-color: var(--eg-corona); }
+  /* Tres rayas que se vuelven una X */
+  .eg-barra__menu i {
+    position: absolute;
+    left: 11px;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--eg-cascaron);
+    transition: transform 250ms var(--eg-ease-out), opacity 150ms ease;
+  }
+  .eg-barra__menu i:nth-child(1) { top: 14px; }
+  .eg-barra__menu i:nth-child(2) { top: 19px; }
+  .eg-barra__menu i:nth-child(3) { top: 24px; }
+  .eg-barra__menu[aria-expanded="true"] i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+  .eg-barra__menu[aria-expanded="true"] i:nth-child(2) { opacity: 0; transform: scaleX(0.4); }
+  .eg-barra__menu[aria-expanded="true"] i:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+  .eg-barra__panel {
+    position: absolute;
+    inset: 100% 0 auto 0;
+    padding: 8px 16px 24px;
+    background: linear-gradient(180deg, var(--eg-hondo) 0%, #17121f 100%);
+    box-shadow: 0 24px 40px rgb(0 0 0 / 50%);
+    border-bottom: 2px solid rgb(255 197 49 / 60%);
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 250ms var(--eg-ease-out);
+  }
+  .eg-barra__panel[hidden] {
+    display: block;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    /* Al cerrar: más rápido que al abrir, y se oculta del todo al terminar */
+    transition: clip-path 190ms var(--eg-ease-out), visibility 0s 190ms;
+  }
+  .eg-barra__panel ul { list-style: none; }
+  .eg-barra__panel li,
+  .eg-barra__panel .eg-barra__boton {
+    transition: opacity 300ms var(--eg-ease-out), transform 300ms var(--eg-ease-out);
+  }
+  .eg-barra__panel[hidden] li,
+  .eg-barra__panel[hidden] .eg-barra__boton {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition-duration: 120ms;
+    transition-delay: 0ms;
+  }
+  .eg-barra__panel li:nth-child(2) { transition-delay: 30ms; }
+  .eg-barra__panel li:nth-child(3) { transition-delay: 60ms; }
+  .eg-barra__panel li:nth-child(4) { transition-delay: 90ms; }
+  .eg-barra__panel li:nth-child(5) { transition-delay: 120ms; }
+  .eg-barra__panel li:nth-child(6) { transition-delay: 150ms; }
+  .eg-barra__panel li:nth-child(7) { transition-delay: 180ms; }
+  .eg-barra__panel .eg-barra__boton { transition-delay: 210ms; }
+  .eg-barra__panel a:not(.eg-barra__boton) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 12px;
+    font-family: "Almendra", serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--eg-cascaron);
+    text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+  .eg-barra__panel a:not(.eg-barra__boton):active { background: rgb(255 197 49 / 14%); }
+  .eg-barra__panel a[aria-current="page"] { color: var(--eg-corona); }
+  .eg-barra__panel a[aria-current="page"]::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--eg-corona);
+    box-shadow: 0 0 10px var(--eg-corona);
+  }
+  .eg-barra__panel .eg-barra__boton { display: flex; justify-content: center; margin-top: 16px; }
+
+  /* ---------- Entrada al cargar: el contenido baja en cascada ---------- */
+  @keyframes eg-entra {
+    from { opacity: 0; transform: translateY(-10px); }
+  }
+  .eg-barra__logo,
+  .eg-barra__enlaces,
+  .eg-barra__nav > .eg-barra__boton,
+  .eg-barra__menu { animation: eg-entra 500ms var(--eg-ease-out) both; }
+  .eg-barra__enlaces { animation-delay: 70ms; }
+  .eg-barra__nav > .eg-barra__boton,
+  .eg-barra__menu { animation-delay: 140ms; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .eg-barra__logo:hover img { transform: rotate(-3deg) scale(1.05); }
+    .eg-barra__boton:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #2a1600, inset 0 2px 0 rgb(255 255 255 / 55%);
+    }
+    .eg-barra__boton:hover::after {
+      transform: translateX(110%);
+      transition: transform 600ms var(--eg-ease-out);
+    }
+    .eg-barra__menu:hover { border-color: rgb(255 244 227 / 45%); }
+    .eg-barra__panel a:not(.eg-barra__boton):hover { background: rgb(255 197 49 / 10%); }
+  }
+
+  @media (min-width: 640px) { .eg-barra__nav { padding: 0 24px; } }
+  @media (min-width: 1100px) {
+    .eg-barra__nav { height: 76px; }
+    .eg-barra__logo img { height: 46px; }
+    .eg-barra__enlaces { display: block; }
+    .eg-barra__nav > .eg-barra__boton { display: inline-flex; }
+    .eg-barra__menu, .eg-barra__panel { display: none !important; }
+  }
+
+  /* Movimiento reducido: sin desplazamientos, solo cambios de opacidad y color */
+  @media (prefers-reduced-motion: reduce) {
+    @keyframes eg-entra { from { opacity: 0; } }
+    .eg-barra { transition: none; }
+    .eg-barra.eg-oculta { transform: none; }
+    .eg-barra__pildora { transition: clip-path 0s; }
+    .eg-barra__panel, .eg-barra__panel[hidden] { clip-path: none; transition: opacity 200ms ease, visibility 0s 200ms; }
+    .eg-barra__panel[hidden] { opacity: 0; }
+    .eg-barra__panel:not([hidden]) { transition: opacity 200ms ease; }
+    .eg-barra__panel[hidden] li, .eg-barra__panel[hidden] .eg-barra__boton { transform: none; }
+    .eg-barra__boton::after { display: none; }
+    .eg-barra__logo:hover img, .eg-barra__logo:active img,
+    .eg-barra__boton:hover, .eg-barra__boton:active, .eg-barra__menu:active { transform: none; }
+  }
+</style>
+<nav class="eg-barra" aria-label="Principal">
+  <div class="eg-barra__nav">
+    <a class="eg-barra__logo" href="/">
+      <img src="/images/logo.webp" alt="Eggodia, ir al inicio" width="960" height="434">
+    </a>
+    <div class="eg-barra__enlaces">
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/#como-se-juega">Cómo se juega</a></li>
+        <li><a href="/#tropas">Tropas</a></li>
+        <li><a href="/#ardides">Ardides</a></li>
+        <li><a href="/#escenarios">Escenarios</a></li>
+        <li><a href="/#comunidad">Comunidad</a></li>
+        <li><a href="/descargar" aria-current="page">Descargar</a></li>
+      </ul>
+    </div>
+    <a class="eg-barra__boton" href="https://play.google.com/store/apps/details?id=com.eggodia.game" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.6c0-.9 1-1.5 1.8-1L20 10.3c.8.5.8 1.7 0 2.2L6.8 20.4c-.8.5-1.8-.1-1.8-1V3.6Z"/></svg>
+      <span><small>Disponible en</small><strong>Google Play</strong></span>
+    </a>
+    <button class="eg-barra__menu" type="button" aria-expanded="false" aria-controls="eg-barra-panel" aria-label="Abrir menú">
+      <i></i><i></i><i></i>
+    </button>
+  </div>
+  <div class="eg-barra__panel" id="eg-barra-panel" hidden>
+    <ul>
+      <li><a href="/">Inicio</a></li>
+      <li><a href="/#como-se-juega">Cómo se juega</a></li>
+      <li><a href="/#tropas">Tropas</a></li>
+      <li><a href="/#ardides">Ardides</a></li>
+      <li><a href="/#escenarios">Escenarios</a></li>
+      <li><a href="/#comunidad">Comunidad</a></li>
+      <li><a href="/descargar" aria-current="page">Descargar</a></li>
+    </ul>
+    <a class="eg-barra__boton" href="https://play.google.com/store/apps/details?id=com.eggodia.game" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.6c0-.9 1-1.5 1.8-1L20 10.3c.8.5.8 1.7 0 2.2L6.8 20.4c-.8.5-1.8-.1-1.8-1V3.6Z"/></svg>
+      <span><small>Disponible en</small><strong>Google Play</strong></span>
+    </a>
+  </div>
+</nav>
+<script>
+  (function () {
+    var barra = document.querySelector(".eg-barra");
+    var boton = barra.querySelector(".eg-barra__menu");
+    var panel = document.getElementById("eg-barra-panel");
+
+    /* ---- Menú del celular ---- */
+    function poner(abierto) {
+      panel.hidden = !abierto;
+      boton.setAttribute("aria-expanded", String(abierto));
+      boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+      if (abierto) barra.classList.remove("eg-oculta");
+    }
+    boton.addEventListener("click", function () { poner(panel.hidden); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) { poner(false); boton.focus(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (!panel.hidden && !e.target.closest(".eg-barra")) poner(false);
+    });
+
+    /* ---- Píldora que se desliza entre los enlaces ---- */
+    var caja = barra.querySelector(".eg-barra__enlaces");
+    var lista = caja.querySelector("ul");
+    var copia = lista.cloneNode(true);
+    copia.className = "eg-barra__pildora";
+    copia.setAttribute("aria-hidden", "true");
+    copia.querySelectorAll("a").forEach(function (a) { a.tabIndex = -1; a.removeAttribute("aria-current"); });
+    caja.appendChild(copia);
+    var enlaces = lista.querySelectorAll("a");
+    var actual = lista.querySelector('[aria-current="page"]');
+
+    function mover(a) {
+      var ancho = caja.offsetWidth;
+      var izq = a.offsetLeft;
+      var der = ancho - (izq + a.offsetWidth);
+      copia.style.clipPath = "inset(0 " + der + "px 0 " + izq + "px round 999px)";
+    }
+    // Sin animación la primera vez: la píldora ya está en "Descargar" al aparecer.
+    copia.style.transition = "none";
+    mover(actual);
+    copia.offsetWidth;
+    copia.style.transition = "";
+
+    enlaces.forEach(function (a) {
+      a.addEventListener("pointerenter", function () { mover(a); });
+      a.addEventListener("focus", function () { mover(a); });
+    });
+    lista.addEventListener("pointerleave", function () { mover(actual); });
+    lista.addEventListener("focusout", function (e) {
+      if (!lista.contains(e.relatedTarget)) mover(actual);
+    });
+    window.addEventListener("resize", function () { mover(actual); });
+    if (document.fonts) document.fonts.ready.then(function () { mover(actual); });
+
+    /* ---- Se esconde al bajar y vuelve al subir ---- */
+    var ultimo = window.scrollY;
+    var pendiente = false;
+    window.addEventListener("scroll", function () {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(function () {
+        pendiente = false;
+        var y = window.scrollY;
+        var delta = y - ultimo;
+        if (Math.abs(delta) < 6) return;
+        if (delta > 0 && y > 160 && panel.hidden) barra.classList.add("eg-oculta");
+        else if (delta < 0) barra.classList.remove("eg-oculta");
+        ultimo = y;
+      });
+    }, { passive: true });
+  })();
+</script>

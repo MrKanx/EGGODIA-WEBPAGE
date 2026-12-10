@@ -39,11 +39,29 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // La página de descargas (copiada en public/descargar/ con `pnpm sincronizar-descargas`)
+  // se sirve en eggodia.com/descargar.
+  async rewrites() {
+    return [{ source: "/descargar", destination: "/descargar/index.html" }];
+  },
+  async redirects() {
+    // Enlaces viejos o con .html terminan en la dirección limpia.
+    return [{ source: "/descargar/index.html", destination: "/descargar", permanent: true }];
+  },
   async headers() {
     return [
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      {
+        // Archivos con hash en el nombre: nunca cambian.
+        source: "/descargar/assets/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        source: "/descargar/:dir(img|videos)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
       },
     ];
   },

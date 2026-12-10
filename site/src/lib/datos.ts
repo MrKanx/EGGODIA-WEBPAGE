@@ -1,7 +1,7 @@
 // Datos sacados del juego (Frontend/DatosCartas/*.tres). Si cambian las cartas, actualizar aquí.
 
 /** Página de descargas del juego. Todos los botones de "Descargar" llevan aquí. */
-export const DESCARGA_URL = "https://descarga.eggodia.com/";
+export const DESCARGA_URL = "/descargar";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/eggodia_ec/";
 export const CORREO = "eggodiasupport@gmail.com";

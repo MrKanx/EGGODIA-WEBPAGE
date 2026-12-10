@@ -82,7 +82,7 @@ function Ficha({ tropa, total, mover }: { tropa: Tropa; total: number; mover: (p
           <div>
             <h3 className="titulo-contorno text-fluid-2xl font-bold leading-tight">{tropa.nombre}</h3>
             <p className="text-fluid-sm font-semibold text-acento">
-              Elemento: {tropa.elemento}
+              Tipo: {tropa.tipo}
             </p>
           </div>
           <p className="flex shrink-0 items-center gap-1 rounded-full bg-corona px-3 py-1 font-bold text-[#2a1600]" title="Costo de energía">
@@ -92,17 +92,17 @@ function Ficha({ tropa, total, mover }: { tropa: Tropa; total: number; mover: (p
           </p>
         </div>
         <p className="mt-3 text-fluid-base text-cascaron/90">{tropa.habilidad}</p>
-        <ul className="mt-3 flex flex-wrap gap-2 text-fluid-sm" aria-label="Datos de la carta">
-          <li className="cartel-juego text-xs">{tropa.tipo}</li>
-          {tropa.desbloqueo !== null && (
+        {/* El tipo ya va debajo del nombre: aquí solo cuándo está lista la habilidad. */}
+        {tropa.desbloqueo !== null && (
+          <ul className="mt-3 flex flex-wrap gap-2 text-fluid-sm" aria-label="Datos de la carta">
             <li className="flex items-center gap-1.5 rounded-full border border-cascaron/15 px-3 py-0.5 text-cascaron/85">
               <Hourglass className="size-3.5" aria-hidden="true" />
               {tropa.desbloqueo === 0
                 ? "Habilidad lista al invocarla"
                 : `Habilidad lista en ${tropa.desbloqueo} ${tropa.desbloqueo === 1 ? "turno" : "turnos"}`}
             </li>
-          )}
-        </ul>
+          </ul>
+        )}
       </div>
       <div className="mt-5 space-y-2">
         <Barra icono="/images/ui/ico-atacar.webp" etiqueta="Ataque" valor={tropa.ataque} max={MAX.ataque} color="bg-fuego" />

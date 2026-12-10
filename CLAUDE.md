@@ -110,11 +110,29 @@ apoyarse en ella y, si cambió, corregir la nota.
 - `site/README.md` es el de create-next-app, en inglés.
 - De vez en cuando, `pnpm audit` desde `site/` (el 2026-12-10 quedó en cero, ver el Historial).
 - `datos.ts` todavía guarda el `elemento` de cada tropa, aunque la página ya no lo muestra. Se puede borrar.
+- **Netlify dejó de publicar el 2026-12-10.** Lo último publicado en `https://eggodia.com` es lo de las 16:29
+  (`5f76d98`, sin "Android 7"). Ningún push desde `b0e2e36` (18:21) llegó a la página, aunque todos compilan con
+  `pnpm build`. Hay que mirar en Netlify (proyecto "eggodia" → Deploys) si fallan, si no arrancan o si quedaron sin
+  publicar ("auto publishing" bloqueado). Desde aquí no se ve: GitHub no tiene estados ni deployments de Netlify.
 
 ## Historial (lo más nuevo arriba)
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+
+- **2026-12-10, sin el costo de las tropas y el texto de Robar** (Jeremy: "ese costo de dónde lo sacas, explica" y
+  después "sí, quita el costo de las tropas y cambia lo de robar").
+  - El número de energía de cada tropa salía del campo `Costo` de su `.tres`, que el juego no usa en la partida (solo
+    ordena el bestiario). Poner una tropa es gratis: "Atacar, defender y usar ardides gasta energía; poner tropas es
+    gratis." (`Campo1.Tutorial.cs`), y `TropaInvocada` (`Campo1.Flujo.cs`) no gasta energía. Se quitó el número de la
+    ficha (`tropas.tsx`) y el dato `costo` de las tropas en `datos.ts`.
+  - "Cómo se juega", paso 2: "Cada tropa cuesta energía…" pasó a "Poner tropas es gratis. Cada una va a un carril…".
+  - Robar: "Le drena energía al rival y tú cargas más rápido." (la descripción vieja de `robo_hechizo.tres`) pasó a
+    "Le quitas una carta de la mano al rival." (lo que hace `Campo1.RoboCarta.cs`).
+  - Los costos de los ardides no cambiaron: coinciden con `reglas/Ardides.cs` (Nuclear, Terremoto y Milagro 2; los
+    demás 1).
+  - Probado: `pnpm build` y `pnpm lint`; en Chrome headless, la ficha del Tiburón sin el número a 375 y 1280 px; en
+    Chrome, Robar con el texto nuevo.
 
 - **2026-12-10, tipos en vez de elementos, el pie y los enlaces legales de `/descargar`** (Jeremy: "cuando le doy a
   descarga y entro a términos y privacidad, abre otra extensión de una web vieja… api.eggodia.com… déjalo con la

@@ -20,7 +20,7 @@ export function Pie() {
         <div>
           <Image src="/images/logo.webp" alt="Eggodia" width={960} height={434} sizes="106px" className="h-12 w-auto" />
           <p className="mt-4 max-w-xs text-fluid-sm text-muted-foreground">
-            Cartas, tres carriles y un huevo que defender. Hecho en Ecuador por un equipo pequeño.
+            Administra tu energía y saca ventaja de los elementos. Hecho en Ecuador por un equipo pequeño.
           </p>
         </div>
 

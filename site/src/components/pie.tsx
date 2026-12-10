@@ -20,7 +20,7 @@ export function Pie() {
         <div>
           <Image src="/images/logo.webp" alt="Eggodia" width={960} height={434} sizes="106px" className="h-12 w-auto" />
           <p className="mt-4 max-w-xs text-fluid-sm text-muted-foreground">
-            Un juego de cartas 1 contra 1 para Android, hecho por un equipo pequeño en Ecuador.
+            Cartas, tres carriles y un huevo que defender. Hecho en Ecuador por un equipo pequeño.
           </p>
         </div>
 

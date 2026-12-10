@@ -20,7 +20,7 @@ export function Pie() {
         <div>
           <Image src="/images/logo.webp" alt="Eggodia" width={960} height={434} sizes="106px" className="h-12 w-auto" />
           <p className="mt-4 max-w-xs text-fluid-sm text-muted-foreground">
-            Cada turno tienes 3 de energía para jugar tropas y ardides. Defiende tu huevo y rompe el del rival.
+            Defiende tu huevo y rompe el del rival.
           </p>
         </div>
 

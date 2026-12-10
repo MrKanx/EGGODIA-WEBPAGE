@@ -16,7 +16,7 @@ const PASOS = [
   {
     n: "2",
     titulo: "Llena tus tres carriles",
-    texto: "Cada tropa cuesta energía. Ponla en un carril y ataca al rival que tenga en frente, o usa su habilidad.",
+    texto: "Poner tropas es gratis. Cada una va a un carril y ataca al rival que tenga en frente, o usa su habilidad.",
   },
   {
     n: "3",

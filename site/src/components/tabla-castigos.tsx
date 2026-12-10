@@ -89,7 +89,7 @@ export function TablaCastigos() {
   return (
     <div ref={raiz} className="mt-12">
       {/* En celular la barra se queda pegada arriba mientras se recorre la tabla */}
-      <div className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-10 -mx-4 flex items-center gap-4 bg-carbon/95 px-4 py-2 backdrop-blur-sm sm:static sm:mx-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+      <div className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-10 -mx-4 flex items-center gap-4 bg-carbon px-4 py-2 sm:static sm:mx-0 sm:bg-transparent sm:p-0">
         <Image src="/images/ui/huevo-roto.webp" alt="" width={396} height={279} sizes="112px" className="h-auto w-20 shrink-0 sm:w-28" />
         <div className="min-w-0 flex-1">
           <h3 className="font-heading text-fluid-xl font-bold text-cascaron">Lo que le duele a tu huevo</h3>

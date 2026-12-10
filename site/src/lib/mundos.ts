@@ -1,6 +1,6 @@
 /**
- * Cinco mundos: un color por mundo del juego. Cada sección lleva data-mundo con una de estas claves
- * (o un hex) y TinteMundos tiñe la página con ese color al pasar por el centro de la pantalla.
+ * Cinco mundos: un color por mundo del juego. Cada sección lleva data-mundo con una de estas claves;
+ * globals.css le da su --acento y TinteMundos pasa ese mundo al encabezado y a la barra de scroll.
  * Todos pasan 4.5:1 sobre el carbón #17131f, y el carbón pasa 4.5:1 encima de ellos.
  */
 export const ACENTOS = {

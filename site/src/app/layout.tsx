@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Almendra, Fredoka } from "next/font/google";
 import "./globals.css";
+import { ScrollSuave } from "@/components/scroll-suave";
 
 const almendra = Almendra({
   weight: ["400", "700"],
@@ -58,7 +59,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Marca que hay JS antes de pintar: la portada espera oculta a su animación (ver .entra-portada). */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
-      <body className="min-h-dvh bg-background">{children}</body>
+      <body className="min-h-dvh bg-background">
+        <ScrollSuave />
+        {children}
+      </body>
     </html>
   );
 }

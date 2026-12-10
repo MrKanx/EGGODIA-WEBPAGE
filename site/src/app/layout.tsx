@@ -55,11 +55,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es" className={`dark ${almendra.variable} ${fredoka.variable} antialiased`} suppressHydrationWarning>
-      <head>
-        {/* Marca que hay JS antes de pintar: la portada espera oculta a su animación (ver .entra-portada). */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
       <body className="min-h-dvh bg-background">
+        {/* Marca que hay JS antes de pintar: la portada espera oculta a su animación (ver .entra-portada).
+            Va al inicio de <body> y no en <head>: Netlify inyecta un comentario al principio de <head>, y con un
+            <script> ahí React no podía hidratar la página (error #418). En <head> solo quedan metadatos. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <ScrollSuave />
         {children}
       </body>

@@ -100,15 +100,22 @@ apoyarse en ella y, si cambió, corregir la nota.
 - Pasar a privado este repositorio y `descargas-eggodia`. Lo hace su dueño (MrKanx) en GitHub → Settings → Danger Zone
   → Change visibility. Después, revisar que Netlify siga construyendo.
 - `site/README.md` es el de create-next-app, en inglés.
-- `pnpm audit --prod` (2026-12-10): 5 avisos (1 crítico, 2 altos, 2 moderados), todos de `cross-spawn` y `minimatch`,
-  que trae la herramienta `shadcn` (está en `dependencies`, aunque la página solo usa su `shadcn/tailwind.css`). Ese
-  código corre solo al usar `shadcn` en una computadora con Windows, no en la página. Falta subir `shadcn` (4.24.1 al
-  10 de diciembre) o pasarlo a `devDependencies`, y volver a correr `pnpm audit`.
+- De vez en cuando, `pnpm audit` desde `site/` (el 2026-12-10 quedó en cero, ver el Historial).
 
 ## Historial (lo más nuevo arriba)
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+
+- **2026-12-10, `pnpm audit`** (Jeremy: "actualiza shadcn y vuelve a correr pnpm audit"). Antes, `pnpm audit --prod`
+  daba 5 avisos (1 crítico, 2 altos, 2 moderados) de `cross-spawn` y `minimatch`, que venían de la herramienta
+  `shadcn`. Ese código corre solo al usar `shadcn` en una computadora con Windows, no en la página. Se subió `shadcn`
+  de 4.23.0 a 4.24.1: `--prod` quedó en cero. Sin `--prod` quedaban 4 avisos de lo mismo, que traía `eslint` (solo
+  desarrollo); se subieron `cross-spawn` (7.1.2) y `minimatch` (11.0.12) dentro de los rangos que pide `eslint`, solo
+  en el lockfile. `pnpm audit` entero: "No known vulnerabilities found".
+  - Probado: `shadcn/tailwind.css`, lo único de `shadcn` que usa la página, es igual en la 4.23.0 y en la 4.24.1;
+    `pnpm install --frozen-lockfile`, `pnpm build` y `pnpm lint`; el CSS que sale es idéntico, byte por byte, al
+    publicado.
 
 - **2026-12-10, el texto del pie** (Jeremy: "recomiéndame un mejor texto" y "aplica 1"). "Un juego de cartas 1 contra 1
   para Android, hecho por un equipo pequeño en Ecuador." pasó a "Cartas, tres carriles y un huevo que defender. Hecho

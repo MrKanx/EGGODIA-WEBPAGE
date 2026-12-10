@@ -11,7 +11,6 @@ export function BotonPlay({ className, grande = false }: { className?: string; g
       <span className="flex flex-col items-start leading-tight">
         {/* "Google Play" no se separa en dos líneas en el celular */}
         <span>Próximamente en Google&nbsp;Play</span>
-        <span className="text-xs font-medium opacity-80">Android 7 o superior</span>
       </span>
     </a>
   );

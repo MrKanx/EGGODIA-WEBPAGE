@@ -113,7 +113,8 @@ apoyarse en ella y, si cambió, corregir la nota.
 - **Netlify dejó de publicar el 2026-12-10.** Lo último publicado en `https://eggodia.com` es lo de las 16:29
   (`5f76d98`, sin "Android 7"). Ningún push desde `b0e2e36` (18:21) llegó a la página, aunque todos compilan con
   `pnpm build`. Hay que mirar en Netlify (proyecto "eggodia" → Deploys) si fallan, si no arrancan o si quedaron sin
-  publicar ("auto publishing" bloqueado). Desde aquí no se ve: GitHub no tiene estados ni deployments de Netlify.
+  publicar ("auto publishing" bloqueado). Desde aquí no se ve: GitHub no tiene estados ni deployments de Netlify,
+  la cuenta de Jeremy no es administradora del repositorio (no ve sus webhooks) y Netlify pide iniciar sesión.
 
 ## Historial (lo más nuevo arriba)
 
@@ -126,10 +127,13 @@ pendiente. Lo pendiente va arriba, en "Estado y pendientes".
     arrastre sobre `img` y `video`, también dentro de un enlace (el logo). En `globals.css`, `img, video` llevan
     `-webkit-user-drag: none`, `user-select: none` y `-webkit-touch-callout: none` (el menú del iPhone).
   - Lo hace más difícil, no imposible: una captura o las herramientas del navegador siguen sirviendo.
-  - No cubre `/descargar`, que es el otro repositorio.
-  - Probado: `pnpm build` y `pnpm lint`; en Chrome, las 72 imágenes y el video bloquean el arrastre y el clic
-    derecho; el texto y los enlaces sin imagen mantienen su menú; arrastrar con el mouse la carta del Calamar no
-    empieza ningún arrastre y el clic la sigue eligiendo. Sin probar en un celular de verdad.
+  - `/descargar` (Jeremy: "sí, aplícalo también en /descargar"): lo mismo en `descargas-eggodia` (`f7fc679`), con el
+    CSS al final de su `<style>` y el bloqueo al principio de su último `<script>`. Sincronizado.
+  - Probado: `pnpm build` y `pnpm lint`, y `pnpm build` de `descargas-eggodia`. En Chrome, en la portada: las 72
+    imágenes y el video bloquean el arrastre y el clic derecho; el texto y los enlaces sin imagen mantienen su menú;
+    arrastrar con el mouse la carta del Calamar no empieza ningún arrastre y el clic la sigue eligiendo. En
+    `/descargar`: las 45 imágenes (con el logo de la barra) y los 3 videos, igual; el texto y el pie mantienen su
+    menú y los videos siguen andando. Sin probar en un celular de verdad ni en `eggodia.com` (Netlify no publica).
 
 - **2026-12-10, sin el costo de las tropas y el texto de Robar** (Jeremy: "ese costo de dónde lo sacas, explica" y
   después "sí, quita el costo de las tropas y cambia lo de robar").

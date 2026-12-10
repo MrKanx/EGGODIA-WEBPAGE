@@ -93,7 +93,7 @@ export function Encabezado() {
             </ul>
             <SheetClose asChild>
               <a href={DESCARGA_URL} className="boton-juego mt-6 text-fluid-base">
-                Descarga Eggodia gratis
+                Próximamente en Google&nbsp;Play
               </a>
             </SheetClose>
           </SheetContent>

@@ -262,6 +262,7 @@
     .eg-barra__boton:hover, .eg-barra__boton:active, .eg-barra__menu:active { transform: none; }
   }
 </style>
+<!-- El botón de Google Play no lleva a la tienda (no tiene href) hasta que el juego salga a producción. -->
 <nav class="eg-barra" aria-label="Principal">
   <div class="eg-barra__nav">
     <a class="eg-barra__logo" href="/">
@@ -278,9 +279,9 @@
         <li><a href="/descargar" aria-current="page">Descargar</a></li>
       </ul>
     </div>
-    <a class="eg-barra__boton" href="https://play.google.com/store/apps/details?id=com.eggodia.game" target="_blank" rel="noopener">
+    <a class="eg-barra__boton">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.6c0-.9 1-1.5 1.8-1L20 10.3c.8.5.8 1.7 0 2.2L6.8 20.4c-.8.5-1.8-.1-1.8-1V3.6Z"/></svg>
-      <span><small>Disponible en</small><strong>Google Play</strong></span>
+      <span><small>Próximamente en</small><strong>Google Play</strong></span>
     </a>
     <button class="eg-barra__menu" type="button" aria-expanded="false" aria-controls="eg-barra-panel" aria-label="Abrir menú">
       <i></i><i></i><i></i>
@@ -296,9 +297,9 @@
       <li><a href="/#comunidad">Comunidad</a></li>
       <li><a href="/descargar" aria-current="page">Descargar</a></li>
     </ul>
-    <a class="eg-barra__boton" href="https://play.google.com/store/apps/details?id=com.eggodia.game" target="_blank" rel="noopener">
+    <a class="eg-barra__boton">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.6c0-.9 1-1.5 1.8-1L20 10.3c.8.5.8 1.7 0 2.2L6.8 20.4c-.8.5-1.8-.1-1.8-1V3.6Z"/></svg>
-      <span><small>Disponible en</small><strong>Google Play</strong></span>
+      <span><small>Próximamente en</small><strong>Google Play</strong></span>
     </a>
   </div>
 </nav>

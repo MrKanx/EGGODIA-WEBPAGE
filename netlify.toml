@@ -1,0 +1,12 @@
+# Netlify: el proyecto Next.js está en site/, no en la raíz del repositorio.
+# Con base = "site" Netlify instala y construye ahí, detecta Next.js y usa su adaptador
+# (@netlify/plugin-nextjs) para servir páginas, imágenes (next/image) y cabeceras.
+[build]
+  base = "site"
+  command = "pnpm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next 16 pide Node 20.9 o más nuevo.
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"

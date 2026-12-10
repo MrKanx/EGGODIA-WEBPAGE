@@ -120,6 +120,17 @@ apoyarse en ella y, si cambió, corregir la nota.
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
 
+- **2026-12-10, el arte no se arrastra ni se guarda** (Jeremy: "el arte de Eggodia de la página no se puede copiar ni
+  descargar como imagen o webp, en el apartado de cartas, cuando arrastro sale una sombra, quita la posibilidad").
+  - `proteger-arte.tsx` (montado en `layout.tsx`) bloquea el clic derecho, el mantener presionado en Android y el
+    arrastre sobre `img` y `video`, también dentro de un enlace (el logo). En `globals.css`, `img, video` llevan
+    `-webkit-user-drag: none`, `user-select: none` y `-webkit-touch-callout: none` (el menú del iPhone).
+  - Lo hace más difícil, no imposible: una captura o las herramientas del navegador siguen sirviendo.
+  - No cubre `/descargar`, que es el otro repositorio.
+  - Probado: `pnpm build` y `pnpm lint`; en Chrome, las 72 imágenes y el video bloquean el arrastre y el clic
+    derecho; el texto y los enlaces sin imagen mantienen su menú; arrastrar con el mouse la carta del Calamar no
+    empieza ningún arrastre y el clic la sigue eligiendo. Sin probar en un celular de verdad.
+
 - **2026-12-10, sin el costo de las tropas y el texto de Robar** (Jeremy: "ese costo de dónde lo sacas, explica" y
   después "sí, quita el costo de las tropas y cambia lo de robar").
   - El número de energía de cada tropa salía del campo `Costo` de su `.tres`, que el juego no usa en la partida (solo

@@ -10,7 +10,6 @@ export type Tropa = {
   id: string;
   nombre: string;
   elemento: string;
-  costo: number;
   ataque: number;
   escudo: number;
   vida: number;
@@ -36,7 +35,6 @@ const t = (
   id: string,
   nombre: string,
   elemento: string,
-  costo: number,
   ataque: number,
   escudo: number,
   vida: number,
@@ -49,7 +47,6 @@ const t = (
   id,
   nombre,
   elemento,
-  costo,
   ataque,
   escudo,
   vida,
@@ -66,11 +63,11 @@ export const MUNDOS: Mundo[] = [
     nombre: "Ajedrez",
     lema: "Piezas que se mueven como en el tablero. Y pegan más fuerte.",
     tropas: [
-      t("peon", "Peón", "Naturaleza", 2, 150, 150, 150, "Promoción: se convierte en Torre, Dama, Caballo o Arfil y gana +150 de vida, escudo y ataque.", "Táctico", 3),
-      t("caballo", "Caballo", "Metal", 3, 250, 250, 300, "Carga en L: salta a un carril rival y hace daño igual a su ataque.", "Táctico", 2),
-      t("arfil", "Arfil", "Metal", 3, 235, 240, 320, "Diagonal Extrema: desde el carril 1 o 3 salta en diagonal y pega ataque +100.", "Táctico", 2),
-      t("torre", "Torre", "Metal", 4, 330, 450, 500, "Enroque Táctico: cambia de carril con un aliado de al lado, desde el turno en que la invocas.", "Coloso", 0),
-      t("dama", "Dama", "Sombra", 4, 350, 300, 380, "Ataca cualquier posición del tablero por 500 de daño.", "Asesino", 4),
+      t("peon", "Peón", "Naturaleza", 150, 150, 150, "Promoción: se convierte en Torre, Dama, Caballo o Arfil y gana +150 de vida, escudo y ataque.", "Táctico", 3),
+      t("caballo", "Caballo", "Metal", 250, 250, 300, "Carga en L: salta a un carril rival y hace daño igual a su ataque.", "Táctico", 2),
+      t("arfil", "Arfil", "Metal", 235, 240, 320, "Diagonal Extrema: desde el carril 1 o 3 salta en diagonal y pega ataque +100.", "Táctico", 2),
+      t("torre", "Torre", "Metal", 330, 450, 500, "Enroque Táctico: cambia de carril con un aliado de al lado, desde el turno en que la invocas.", "Coloso", 0),
+      t("dama", "Dama", "Sombra", 350, 300, 380, "Ataca cualquier posición del tablero por 500 de daño.", "Asesino", 4),
     ],
   },
   {
@@ -78,11 +75,11 @@ export const MUNDOS: Mundo[] = [
     nombre: "Medieval",
     lema: "Caballeros, magia vieja y un dragón con muy mal carácter.",
     tropas: [
-      t("dragonflama", "Dragón de Flama", "Fuego", 4, 270, 380, 340, "Bola de Fuego: 320 de daño directo y quemadura durante 10 segundos.", "Asesino", 3, "dragonflama", "dragon"),
-      t("golempedregal", "Golem Pedregal", "Metal", 5, 330, 500, 450, "Muros: levanta muros de piedra frente a los aliados de sus otros dos carriles.", "Coloso", 4, "golempedregal", "golem"),
-      t("soldreal", "Soldado Real", "Metal", 4, 170, 300, 260, "Parry: se cubre y, si lo atacan, contraataca al instante por 300.", "Asesino", 3, "soldreal", "soldadoreal"),
-      t("machi", "Machi", "Metal", 3, 160, 320, 260, "Una vez por partida cura a todos tus aliados la mitad de su vida máxima.", "Táctico", 3),
-      t("maguin", "Maguín", "Agua", 3, 245, 280, 200, "Transmutación: convierte al rival con más vida en tortuga o pez por unas rondas.", "Táctico", 4),
+      t("dragonflama", "Dragón de Flama", "Fuego", 270, 380, 340, "Bola de Fuego: 320 de daño directo y quemadura durante 10 segundos.", "Asesino", 3, "dragonflama", "dragon"),
+      t("golempedregal", "Golem Pedregal", "Metal", 330, 500, 450, "Muros: levanta muros de piedra frente a los aliados de sus otros dos carriles.", "Coloso", 4, "golempedregal", "golem"),
+      t("soldreal", "Soldado Real", "Metal", 170, 300, 260, "Parry: se cubre y, si lo atacan, contraataca al instante por 300.", "Asesino", 3, "soldreal", "soldadoreal"),
+      t("machi", "Machi", "Metal", 160, 320, 260, "Una vez por partida cura a todos tus aliados la mitad de su vida máxima.", "Táctico", 3),
+      t("maguin", "Maguín", "Agua", 245, 280, 200, "Transmutación: convierte al rival con más vida en tortuga o pez por unas rondas.", "Táctico", 4),
     ],
   },
   {
@@ -90,8 +87,8 @@ export const MUNDOS: Mundo[] = [
     nombre: "Pacífico",
     lema: "Lo que sale del fondo del mar no viene a saludar.",
     tropas: [
-      t("tiburon", "Tiburón", "Agua", 4, 230, 250, 310, "Pasiva: gana +35 de ataque en cada cambio de turno. Se acumula.", "Asesino", null),
-      t("calamar", "Calamar Gigante", "Sombra", 4, 300, 380, 420, "Tentáculos: atrapa a los enemigos de los carriles de al lado y se pone en guardia.", "Coloso", 4),
+      t("tiburon", "Tiburón", "Agua", 230, 250, 310, "Pasiva: gana +35 de ataque en cada cambio de turno. Se acumula.", "Asesino", null),
+      t("calamar", "Calamar Gigante", "Sombra", 300, 380, 420, "Tentáculos: atrapa a los enemigos de los carriles de al lado y se pone en guardia.", "Coloso", 4),
     ],
   },
   {
@@ -99,7 +96,7 @@ export const MUNDOS: Mundo[] = [
     nombre: "Papel",
     lema: "Hecho de papel. Muerde como si no lo fuera.",
     tropas: [
-      t("paperex", "Paperex", "Naturaleza", 5, 370, 0, 840, "Mordisco Devastador: 400 de daño verdadero que atraviesa escudos y muros.", "Coloso", 4),
+      t("paperex", "Paperex", "Naturaleza", 370, 0, 840, "Mordisco Devastador: 400 de daño verdadero que atraviesa escudos y muros.", "Coloso", 4),
     ],
   },
   {
@@ -107,11 +104,11 @@ export const MUNDOS: Mundo[] = [
     nombre: "Toons",
     lema: "Una guerra de caricatura, con tanques de verdad.",
     tropas: [
-      t("tanque", "Tanque", "Militar", 7, 350, 0, 820, "Doble Disparo: dispara al momento y suelta un segundo misil 2 segundos después.", "Coloso", 4),
-      t("soldcartoon", "Soldado Cartoon", "Militar", 3, 50, 350, 230, "Mientras tenga escudo, dispara ráfagas extra cada 5 segundos.", "Asesino", 2, "soldcartoon", "soldadocartoon"),
-      t("campero", "Campero", "Militar", 4, 250, 300, 200, "Camuflaje: dispara a los dos enemigos de al lado con todo su ataque.", "Táctico", 3),
-      t("granadero", "Granadero", "Militar", 4, 200, 570, 50, "Mortero: lanza un misil vertical de 350 de daño.", "Asesino", 3),
-      t("kabar", "Ka-Bar", "Sombra", 3, 130, 330, 250, "Al morir vuelve como fantasma invulnerable en su carril.", "Asesino", null),
+      t("tanque", "Tanque", "Militar", 350, 0, 820, "Doble Disparo: dispara al momento y suelta un segundo misil 2 segundos después.", "Coloso", 4),
+      t("soldcartoon", "Soldado Cartoon", "Militar", 50, 350, 230, "Mientras tenga escudo, dispara ráfagas extra cada 5 segundos.", "Asesino", 2, "soldcartoon", "soldadocartoon"),
+      t("campero", "Campero", "Militar", 250, 300, 200, "Camuflaje: dispara a los dos enemigos de al lado con todo su ataque.", "Táctico", 3),
+      t("granadero", "Granadero", "Militar", 200, 570, 50, "Mortero: lanza un misil vertical de 350 de daño.", "Asesino", 3),
+      t("kabar", "Ka-Bar", "Sombra", 130, 330, 250, "Al morir vuelve como fantasma invulnerable en su carril.", "Asesino", null),
     ],
   },
 ];
@@ -137,7 +134,7 @@ export const ARDIDES: Ardid[] = [
   a("terremoto", "Terremoto", 2, "Sacude el campo rival: 75 de daño a todas sus tropas y les tumba la defensa."),
   a("milagro", "Milagro", 2, "Vida extra escondida: cuando tu tropa cae, vuelve con 100 de vida y 50 de escudo."),
   a("veneno", "Veneno", 1, "Envenena la zona enemiga y hace daño poco a poco."),
-  a("robo", "Robar", 1, "Le drena energía al rival y tú cargas más rápido."),
+  a("robo", "Robar", 1, "Le quitas una carta de la mano al rival."),
   a("encebo", "Encebollado", 1, "Furia de guiso: +50 de ataque, +50 de escudo y +100 de vida para siempre."),
   a("fuerza", "Fuerza", 1, "+100 de daño a una tropa tuya durante 2 turnos."),
   a("bloqueo", "Bloqueo", 1, "El rival pierde su próximo turno."),

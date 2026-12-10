@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { ChevronLeft, ChevronRight, Hourglass, Zap } from "lucide-react";
+import { ChevronLeft, ChevronRight, Hourglass } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { MUNDOS, type Tropa } from "@/lib/datos";
 import { CartaInclinable } from "@/components/carta-inclinable";
@@ -78,17 +78,11 @@ function Ficha({ tropa, total, mover }: { tropa: Tropa; total: number; mover: (p
       </div>
 
       <div key={`t-${tropa.id}`} className="entra-ficha">
-        <div className="mt-4 flex items-start justify-between gap-4">
-          <div>
-            <h3 className="titulo-contorno text-fluid-2xl font-bold leading-tight">{tropa.nombre}</h3>
-            <p className="text-fluid-sm font-semibold text-acento">
-              Tipo: {tropa.tipo}
-            </p>
-          </div>
-          <p className="flex shrink-0 items-center gap-1 rounded-full bg-corona px-3 py-1 font-bold text-[#2a1600]" title="Costo de energía">
-            <Zap className="size-4 fill-current" aria-hidden="true" />
-            <span className="tabular-nums">{tropa.costo}</span>
-            <span className="sr-only">de energía</span>
+        {/* Sin costo de energía: en el juego poner una tropa es gratis. */}
+        <div className="mt-4">
+          <h3 className="titulo-contorno text-fluid-2xl font-bold leading-tight">{tropa.nombre}</h3>
+          <p className="text-fluid-sm font-semibold text-acento">
+            Tipo: {tropa.tipo}
           </p>
         </div>
         <p className="mt-3 text-fluid-base text-cascaron/90">{tropa.habilidad}</p>

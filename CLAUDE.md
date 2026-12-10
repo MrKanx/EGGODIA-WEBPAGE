@@ -100,11 +100,20 @@ apoyarse en ella y, si cambió, corregir la nota.
 - Pasar a privado este repositorio y `descargas-eggodia`. Lo hace su dueño (MrKanx) en GitHub → Settings → Danger Zone
   → Change visibility. Después, revisar que Netlify siga construyendo.
 - `site/README.md` es el de create-next-app, en inglés.
+- `pnpm audit --prod` (2026-12-10): 5 avisos (1 crítico, 2 altos, 2 moderados), todos de `cross-spawn` y `minimatch`,
+  que trae la herramienta `shadcn` (está en `dependencies`, aunque la página solo usa su `shadcn/tailwind.css`). Ese
+  código corre solo al usar `shadcn` en una computadora con Windows, no en la página. Falta subir `shadcn` (4.24.1 al
+  10 de diciembre) o pasarlo a `devDependencies`, y volver a correr `pnpm audit`.
 
 ## Historial (lo más nuevo arriba)
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+
+- **2026-12-10, el texto del pie** (Jeremy: "recomiéndame un mejor texto" y "aplica 1"). "Un juego de cartas 1 contra 1
+  para Android, hecho por un equipo pequeño en Ecuador." pasó a "Cartas, tres carriles y un huevo que defender. Hecho
+  en Ecuador por un equipo pequeño." (`pie.tsx`). Probado: `pnpm build` y `pnpm lint`; visto en Chrome headless a
+  375 px y a 1280 px (dos líneas en los dos). De paso, `pnpm audit --prod` (ver los pendientes).
 
 - **2026-12-10, "Próximamente", páginas legales y favicon** (Jeremy: "los botones de Google Play dicen 'Próximamente en
   Google Play' y no llevan a la tienda", "Solo el texto y el enlace: no cambies el diseño", "Pon /privacidad, /terminos

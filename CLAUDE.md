@@ -36,7 +36,9 @@ apoyarse en ella y, si cambió, corregir la nota.
   - Next 16 cambió APIs: leer `site/AGENTS.md` antes de escribir código.
   - Las páginas están en `site/src/app/`: la portada (`page.tsx`), `privacidad/`, `terminos/`, `borrar-cuenta/`,
     `robots.ts` y `sitemap.ts`.
-  - Las secciones de la portada están en `site/src/components/`. Las páginas legales usan `pagina-legal.tsx`.
+  - Las secciones de la portada están en `site/src/components/`. Las páginas legales usan `pagina-legal.tsx`, que
+    tiene la fecha (`FECHA_LEGAL`).
+  - `site/public/favicon.ico` está hecho de `site/src/app/icon.png` (16, 32 y 48 px). Si cambia el ícono, rehacerlo.
   - Los datos (correo de contacto `CORREO`, Instagram, tropas, ardides, huevos…) están en `site/src/lib/datos.ts`.
 - `site/public/app-ads.txt` es el de AdMob (ver abajo).
 - `/descargar` es otra página: el repositorio `MrKanx/descargas-eggodia`, hecho con Vite.
@@ -51,6 +53,8 @@ apoyarse en ella y, si cambió, corregir la nota.
 ## Probar y publicar
 
 - Desde la raíz: `pnpm install`, `pnpm build`, y `pnpm dev` para verla en `http://localhost:3000`.
+  - En Windows, `pnpm install` deja `pnpm-lock.yaml` como cambiado solo por los fines de línea: no se sube, se
+    devuelve con `git checkout -- pnpm-lock.yaml`.
 - **Netlify**, proyecto "eggodia". Construye desde `site/` (`netlify.toml`: `pnpm run build`, Node 22 y el adaptador
   `@netlify/plugin-nextjs`). Cada push a `main` publica. Si la construcción falla, Netlify deja la versión anterior.
 - **DNS en Cloudflare:** `eggodia.com` y `www` apuntan a Netlify en "solo DNS" (sin el proxy). `www` y `http://`
@@ -70,21 +74,65 @@ apoyarse en ella y, si cambió, corregir la nota.
 
 ## Estado y pendientes (al 2026-12-10)
 
-- Los botones de Google Play tienen que decir "Próximamente". Falta en `descargas-eggodia` (y luego sincronizar) y en
-  los textos de la portada ("Descarga Eggodia gratis").
-- Las páginas legales están atrasadas frente a las del servidor del juego: estas son del 21 de noviembre y las del
-  servidor, del 10 de diciembre.
-  - Falta el correo con el código para recuperar la contraseña ("¿Olvidaste tu contraseña?" en el juego).
-  - `/borrar-cuenta` todavía dice que se escriba al correo si se olvidó la contraseña.
+- **La insignia de Google Play en `/descargar` sigue diciendo "DISPONIBLE EN".** Es la imagen oficial de Google
+  (`descargas-eggodia/assets/web/google-play*.webp`): quedó sin enlace, con el texto alternativo y la línea de abajo
+  "Próximamente en Google Play". Falta que el usuario decida si la imagen también cambia: las normas de Google piden no
+  modificar su insignia.
+- Textos de `descargas-eggodia` que todavía dicen que se descargue ya: "¡descárgalo gratis!", "Descarga Eggodia gratis
+  y arma tu primer mazo hoy." y la descripción ("Descárgalo gratis en Google Play."). No se tocaron: el pedido era
+  solo los botones.
+- Cuando el juego salga a producción, volver a poner el enlace a la tienda y "Disponible en":
+  - en `descargas-eggodia/index.html`, los dos `<a class="tienda">` (enlace, `aria-label`, `alt` y la línea
+    `.requisito`);
+  - aquí, en `site/scripts/descargar-encabezado.html`, los dos `<a class="eg-barra__boton">`; después
+    `pnpm sincronizar-descargas`;
+  - en la portada, el texto de `boton-play.tsx` y del menú del celular (`encabezado.tsx`).
+- El pie de `descargas-eggodia` enlaza la privacidad y los términos de `api.eggodia.com`, no los de `eggodia.com`.
+- En Netlify, `https://eggodia.com/descargar` redirige (301) a `/descargar/`, que carga bien. Se vio el 2026-12-10;
+  no se sabe desde cuándo. `next.config.ts` busca la dirección sin la barra.
+- `/borrar-cuenta` no tiene el formulario (correo y contraseña) que sí tiene `api.eggodia.com/borrar-cuenta`: desde
+  `eggodia.com` haría falta que el servidor del juego lo acepte (CORS) y cambiar la CSP. Por ahora explica cómo
+  borrarla desde el juego o por correo.
+- La privacidad del servidor (y por lo tanto esta) dice del correo de "¿Olvidaste tu contraseña?": "Solo ese correo, y
+  solo cuando lo pides". Desde el 10 de diciembre el servidor también manda el aviso de contraseña cambiada, y un
+  administrador puede mandar el código (`admin_enviar_codigo`). Si se corrige, primero en el juego
+  (`WebController.cs`) y después aquí.
 - Pasar a privado este repositorio y `descargas-eggodia`. Lo hace su dueño (MrKanx) en GitHub → Settings → Danger Zone
   → Change visibility. Después, revisar que Netlify siga construyendo.
-- `/favicon.ico` da 404. El ícono sale de `site/src/app/icon.png`.
 - `site/README.md` es el de create-next-app, en inglés.
 
 ## Historial (lo más nuevo arriba)
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+
+- **2026-12-10, "Próximamente", páginas legales y favicon** (Jeremy: "los botones de Google Play dicen 'Próximamente en
+  Google Play' y no llevan a la tienda", "Solo el texto y el enlace: no cambies el diseño", "Pon /privacidad, /terminos
+  y /borrar-cuenta al día con lo que dice el servidor del juego al 10 de diciembre", "Agrega el favicon.ico").
+  - Portada: "Descarga Eggodia gratis" pasó a "Próximamente en Google Play" (`boton-play.tsx` y el menú del celular en
+    `encabezado.tsx`), con "Google Play" sin cortarse entre líneas. Siguen llevando a `/descargar`, no a la tienda.
+  - `/descargar`: en `descargas-eggodia` (`4a65a64`, subido a su `main`), las dos insignias quedaron sin enlace, con el
+    texto alternativo y la línea de abajo "Próximamente en Google Play". La imagen no cambió (ver los pendientes). La
+    barra de arriba (`site/scripts/descargar-encabezado.html`) dice "Próximamente en Google Play" y no tiene enlace.
+    Sincronizado con `pnpm sincronizar-descargas`.
+  - Páginas legales al día con `WebController.cs` (`ad31245` del juego), que es lo mismo que sirve hoy
+    `api.eggodia.com`. Fecha: 10 de diciembre de 2026. Privacidad: el código por correo de "¿Olvidaste tu contraseña?"
+    (para qué se usa el correo, el servicio de envío, que vence a los 15 minutos y se borra al día siguiente, y que se
+    borra con la cuenta) y "el equipo de Eggodia" como responsable. `/borrar-cuenta`: "¿Olvidaste tu contraseña?"
+    explica el código en el juego, y el correo de contacto queda para quien no tiene acceso a su correo. Términos: solo
+    la fecha.
+  - `site/public/favicon.ico`, hecho de `icon.png` (16, 32 y 48 px).
+  - Probado: `pnpm build` y `pnpm lint` de la web y `pnpm build` de `descargas-eggodia`, antes de cada push. Con la
+    versión compilada en local: la privacidad y los términos, comparados palabra por palabra con las páginas de
+    `api.eggodia.com`, solo difieren en el formato de la fecha y en el enlace para borrar la cuenta (aquí "estos
+    pasos"). Ningún enlace a `play.google.com` en la portada ni en `/descargar`. `/favicon.ico` responde 200
+    `image/x-icon` y Chrome lo abre como imagen de 48x48. Visto en Chrome a 1280 px (botón de la portada, insignia y
+    barra de `/descargar`) y en Chrome headless a 375 px (botón de la portada, menú del celular, `/borrar-cuenta` e
+    insignia).
+  - Publicado (`c7a53bf`) y revisado en `https://eggodia.com`: `/favicon.ico` 200 y el mismo archivo; la privacidad y
+    los términos con la fecha nueva y la misma comparación con `api.eggodia.com`; `/borrar-cuenta` con el código;
+    portada y `/descargar` con "Próximamente" y sin enlaces a `play.google.com`.
+  - Sin probar: un celular de verdad y la página de `descargas-eggodia` en su propio Netlify.
 
 - **2026-12-10, este archivo** (Jeremy: "cambia el CLAUDE.md de la web", "eggodia.com es la página oficial", "el md
   ponlo en español", "privado", "déjalo en próximamente", "directo al main"). Antes había una plantilla genérica en

@@ -105,25 +105,26 @@ apoyarse en ella y, si cambió, corregir la nota.
   solo cuando lo pides". Desde el 10 de diciembre el servidor también manda el aviso de contraseña cambiada, y un
   administrador puede mandar el código (`admin_enviar_codigo`). Si se corrige, primero en el juego
   (`WebController.cs`) y después aquí.
-- `descargas-eggodia` sigue público. Este repositorio ya es privado (ver el pendiente de Netlify).
 - `site/README.md` es el de create-next-app, en inglés.
 - De vez en cuando, `pnpm audit` desde `site/` (el 2026-12-10 quedó en cero, ver el Historial).
 - `datos.ts` todavía guarda el `elemento` de cada tropa, aunque la página ya no lo muestra. Se puede borrar.
-- **Netlify no publica desde el 2026-12-10, porque este repositorio pasó a privado.** Lo último publicado en
-  `https://eggodia.com` es `5f76d98` (16:29). Desde `c12f033` (18:22) todos los deploys dicen "Build failed:
-  unrecognized Git contributor": el plan gratis de Netlify solo acepta un contribuidor en repositorios privados, y
-  los commits de JeremyGomezf no son de ese contribuidor. El código compila; no es un error de la página. Salidas:
-  volver a hacer público el repositorio (lo hace MrKanx), pagar Netlify Pro, o "Link Git account" en Netlify (no
-  se sabe si deja de reconocer al otro contribuidor). Después, "Retry" en el último deploy o un push nuevo.
-  - Netlify está en la cuenta del equipo "Kankox", con otros proyectos. El 2026-12-10 ya iba
-    por más del 75% de los créditos del mes. Cada deploy de producción que sale bien gasta 15 de los 300 créditos
-    del plan gratis; si se acaban, Netlify pausa todos los proyectos del equipo hasta el mes siguiente. Conviene
-    juntar los cambios y subir menos veces.
+- **Este repositorio tiene que seguir público** mientras Netlify esté en el plan gratis: con el repositorio privado,
+  Netlify solo construye los commits de un contribuidor y bloquea los demás ("Build failed: unrecognized Git
+  contributor"). Pasó el 2026-12-10 (ver el Historial). Para hacerlo privado hace falta Netlify Pro.
+- Netlify está en la cuenta del equipo "Kankox", con otros proyectos. El 2026-12-10 ya iba
+  por más del 75% de los créditos del mes. Cada deploy de producción que sale bien gasta 15 de los 300 créditos
+  del plan gratis; si se acaban, Netlify pausa todos los proyectos del equipo hasta el mes siguiente. Conviene
+  juntar los cambios y subir menos veces.
 
 ## Historial (lo más nuevo arriba)
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+- **2026-12-10, Netlify no publicaba** (Jeremy: "no veo los cambios"; después "ya dejé público").
+  - MrKanx pasó este repositorio a privado esa tarde. Desde `c12f033` (18:22), los deploys decían "Build failed:
+    unrecognized Git contributor. Your plan allows only one contributor on private repos." y `https://eggodia.com`
+    se quedó en `5f76d98` (16:29). Se vio en Netlify (Deploys), con la sesión que abrió Jeremy.
+  - Se volvió a hacer público, y este push publica todo lo que estaba pendiente.
 
 - **2026-12-10, el arte no se arrastra ni se guarda** (Jeremy: "el arte de Eggodia de la página no se puede copiar ni
   descargar como imagen o webp, en el apartado de cartas, cuando arrastro sale una sombra, quita la posibilidad").

@@ -1,0 +1,44 @@
+# Eggodia
+
+> Eggodia es un juego de cartas de batalla por turnos para Android, uno contra uno, en tres carriles: armas tu mazo con tropas y ardides, defiendes tu huevo y rompes el del rival. Sitio oficial: https://eggodia.com
+
+## Datos clave
+
+- Nombre: Eggodia (una sola palabra, con mayúscula inicial)
+- Tipo: juego de cartas de batalla por turnos, 1 contra 1
+- Plataforma: Android, por Google Play
+- Estado: todavía no está publicado en Google Play; muy pronto
+- Precio: gratis. Todo se gana jugando: no hay compras con dinero
+- Idioma: español
+- Sitio oficial: https://eggodia.com
+- Instagram: https://www.instagram.com/eggodia_ec/ (@eggodia_ec)
+- Contacto: eggodiasupport@gmail.com
+
+## Cómo se juega
+
+- Cada jugador tiene un huevo en su trono. Los dos huevos empiezan con 2000 de vida; gana quien deje el del otro en cero.
+- Cada lado tiene tres carriles. Cada tropa va a un carril y ataca a la tropa rival que tenga en frente, o usa su habilidad.
+- Cada turno tienes 3 de energía. Poner tropas es gratis; atacar, defender y usar ardides gasta energía.
+- Un mazo lleva ocho tropas y seis ardides.
+- Las tropas vienen de cinco mundos (Ajedrez, Medieval, Pacífico, Papel y Toons) y son de tres tipos: Táctico, Asesino y Coloso.
+- Los ardides son cartas especiales, como Fuerza, Veneno, Terremoto o la Nuclear.
+- Puedes personalizar tu huevo con trajes, accesorios y tronos.
+
+## Modos de juego
+
+- Práctica: contra la computadora; se juega hasta sin internet.
+- Batalla: en línea contra otros jugadores, con ranking.
+- Amigos: agrega a alguien por su nombre y rétalo a un duelo.
+
+## Páginas
+
+- [Inicio](https://eggodia.com/): qué es Eggodia, cómo se juega, tropas, ardides, escenarios, modos y preguntas frecuentes
+- [Descargar](https://eggodia.com/descargar/): página de descarga del juego (Google Play, próximamente)
+- [Política de privacidad](https://eggodia.com/privacidad): qué datos guarda el juego y cómo borrarlos
+- [Términos de uso](https://eggodia.com/terminos): reglas de la cuenta, monedas y juego limpio
+- [Borrar cuenta](https://eggodia.com/borrar-cuenta): cómo borrar tu cuenta y tus datos
+
+## Para no confundir
+
+- Eggodia es una app para Android, no un juego de navegador ni de PC.
+- En Eggodia no hay "elixir" ni "elementos": se habla de energía, tropas por tipo y ardides.

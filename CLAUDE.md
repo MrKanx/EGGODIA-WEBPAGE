@@ -96,8 +96,8 @@ apoyarse en ella y, si cambió, corregir la nota.
 - Hay contenido repetido: `/descargar` vuelve a contar lo que ya cuenta la portada (batalla, huevo, tienda, mazo),
   con otros videos, y en otro repositorio. Las páginas legales están en dos lugares (aquí y en `api.eggodia.com`).
   Falta que el equipo decida si `/descargar` se queda; se le propuso al usuario el 2026-12-10.
-- En Netlify, `https://eggodia.com/descargar` redirige (301) a `/descargar/`, que carga bien. Se vio el 2026-12-10;
-  no se sabe desde cuándo. `next.config.ts` busca la dirección sin la barra.
+- En Netlify, `https://eggodia.com/descargar` redirige (301) a `/descargar/`. Desde el 2026-12-20 los enlaces, el
+  sitemap y la canónica usan `/descargar/` con la barra.
 - `/borrar-cuenta` no tiene el formulario (correo y contraseña) que sí tiene `api.eggodia.com/borrar-cuenta`: desde
   `eggodia.com` haría falta que el servidor del juego lo acepte (CORS) y cambiar la CSP. Por ahora explica cómo
   borrarla desde el juego o por correo.
@@ -120,6 +120,19 @@ apoyarse en ella y, si cambió, corregir la nota.
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+- **2026-12-20, SEO, Search Console y GEO** (MrKanx: auditar eggodia.com para Google y para las IAs, "si no es así solucionalo").
+  - En Search Console la portada ya estaba indexada, pero sin canónica declarada y sin sitemap enviado.
+  - `layout.tsx`: título "Eggodia: juego de cartas 1 contra 1 para Android", descripción nueva, `robots` con
+    `max-snippet:-1` y `max-image-preview:large`, imagen para compartir `public/images/og-eggodia.jpg` (1200×630).
+  - Canónica `/` solo en la portada (`page.tsx`). JSON-LD con `Organization`, `WebSite`, `VideoGame` y `FAQPage`
+    en `src/lib/seo.ts`; la sección visible `preguntas.tsx` sale de la misma lista. Textos de la ficha de Google Play.
+  - `robots.ts` permite de forma explícita a Googlebot y a los bots de IA. `sitemap.ts` con `/descargar/` y fechas.
+    `public/llms.txt` nuevo. `sincronizar-descargas` agrega la canónica y la imagen absoluta a `/descargar/`.
+  - Al poner Eggodia en Google Play, agregar su enlace a `sameAs` en `src/lib/seo.ts` y actualizar `llms.txt`.
+- **2026-12-20, videos sin pausa** (MrKanx: "que no se pueda poner pausa… que sea como un gif en bucle").
+  `video-juego.tsx` ya no tiene botón: corre en bucle a la vista, sin clics (`pointer-events: none`). Con
+  movimiento reducido queda el póster quieto.
+  - Probado: `pnpm build`, `pnpm lint`; en Chrome, el video sigue andando después de un clic y no hay botón.
 - **2026-12-10, Netlify no publicaba** (Jeremy: "no veo los cambios"; después "ya dejé público").
   - MrKanx pasó este repositorio a privado esa tarde. Desde `c12f033` (18:22), los deploys decían "Build failed:
     unrecognized Git contributor. Your plan allows only one contributor on private repos." y `https://eggodia.com`

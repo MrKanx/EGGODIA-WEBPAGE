@@ -888,45 +888,9 @@ body::after {
 }
 
 /* Botón de pausa/reproducir de los videos: redondo, borde de oro, como el de pausa de la partida */
-.boton-video {
-  position: absolute;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  border: 3px solid var(--oro-juego);
-  background: rgb(20 26 61 / 88%);
-  color: var(--cascaron);
-  box-shadow: 0 0 0 2px var(--sombra), 0 3px 0 var(--sombra);
-  transition:
-    transform 150ms var(--ease-out),
-    opacity 200ms var(--ease-out);
-}
-.boton-video:active {
-  transform: scale(0.97);
-}
-.boton-video[data-grande="true"] {
-  inset: 0;
-  margin: auto;
-  width: 4.5rem;
-  height: 4.5rem;
-}
-.boton-video[data-grande="false"] {
-  right: 0.5rem;
-  bottom: 0.5rem;
-  width: 2.75rem;
-  height: 2.75rem;
-}
-/* En pantallas con mouse el botón chico se asoma solo al pasar por encima o al enfocarlo */
-@media (hover: hover) and (pointer: fine) {
-  .video-juego .boton-video[data-grande="false"] {
-    opacity: 0;
-  }
-  .video-juego:hover .boton-video[data-grande="false"],
-  .video-juego .boton-video:focus-visible {
-    opacity: 1;
-  }
+/* Los videos del juego van como un GIF: sin controles ni clics, nada encima los tapa */
+.video-juego video {
+  pointer-events: none;
 }
 
 /* El video aparece sobre su póster cuando ya tiene cuadros */

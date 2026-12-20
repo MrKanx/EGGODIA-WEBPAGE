@@ -17,31 +17,56 @@ const fredoka = Fredoka({
   variable: "--font-text",
 });
 
+// Pensado para "qué es Eggodia": dice qué es en las primeras palabras (máx. ~155 caracteres).
+const titulo = "Eggodia: juego de cartas 1 contra 1 para Android";
 const descripcion =
-  "Eggodia es un juego de cartas para Android: batallas 1 contra 1 en tres carriles, tropas de cinco mundos y un huevo en su trono que tienes que proteger.";
+  "Eggodia es un juego de cartas gratis para Android: duelos 1 contra 1 en tres carriles con tropas de cinco mundos. Gana quien rompa el huevo del rival.";
+const imagen = {
+  url: "/images/og-eggodia.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Eggodia: un huevo dorado sobre su trono entre tropas de los mundos del juego",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eggodia.com"),
   title: {
-    default: "Eggodia · Rompe huevos y mantén el trono",
+    default: titulo,
     template: "%s · Eggodia",
   },
   description: descripcion,
   applicationName: "Eggodia",
-  keywords: ["Eggodia", "juego de cartas", "Android", "1 contra 1", "estrategia", "juego móvil"],
+  authors: [{ name: "Eggodia", url: "https://eggodia.com" }],
+  creator: "Eggodia",
+  publisher: "Eggodia",
+  category: "games",
+  robots: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+    "max-video-preview": -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "es_EC",
     siteName: "Eggodia",
-    title: "Eggodia · Rompe huevos y mantén el trono",
+    title: titulo,
     description: descripcion,
-    images: [{ url: "/images/fondo.webp", width: 1600, height: 712, alt: "Tropas de Eggodia alrededor de un huevo dorado" }],
+    images: [imagen],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Eggodia · Rompe huevos y mantén el trono",
+    title: titulo,
     description: descripcion,
-    images: ["/images/fondo.webp"],
+    images: [imagen],
   },
 };
 

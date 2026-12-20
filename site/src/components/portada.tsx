@@ -119,7 +119,7 @@ export function Portada() {
           <div data-logo className="entra-portada origin-left">
             <Image
               src="/images/logo.webp"
-              alt=""
+              alt="Eggodia"
               width={960}
               height={434}
               preload
@@ -143,8 +143,8 @@ export function Portada() {
             No dejes que te rompan el huevo. Tú revienta el suyo.
           </p>
           <p data-texto className="entra-portada mt-2 max-w-md text-fluid-base text-muted-foreground">
-            Un juego de cartas para Android, uno contra uno. Arma tu mazo con tropas de cinco mundos y gánale al bot, a
-            alguien en línea o a tu mejor amigo.
+            Eggodia es un juego de cartas gratis para Android, uno contra uno. Arma tu mazo con tropas de cinco mundos y
+            gánale a la computadora, a alguien en línea o a tu mejor amigo.
           </p>
 
           <div data-texto className="entra-portada mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:mt-8">

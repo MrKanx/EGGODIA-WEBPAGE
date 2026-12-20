@@ -13,6 +13,18 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const BASE = "/descargar/";
+const URL_DESCARGAS = "https://eggodia.com/descargar/";
+
+/** Canónica y Open Graph con URLs absolutas: la página viene de otro repo y no las trae. */
+export function seoDescargas(html) {
+  if (html.includes('rel="canonical"')) return html;
+  return html
+    .replace(
+      "</title>",
+      () => `</title>\n  <link rel="canonical" href="${URL_DESCARGAS}">\n  <meta property="og:url" content="${URL_DESCARGAS}">\n  <meta property="og:type" content="website">`,
+    )
+    .replace(/(<meta property="og:image" content=")\//, "$1https://eggodia.com/");
+}
 const sitio = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const origen = path.resolve(process.argv[2] ?? path.join(sitio, "..", "..", "DESCARGAS-EGGODIA"));
 const destino = path.join(sitio, "public", "descargar");
@@ -45,7 +57,7 @@ const html = original.replace("<body>", () => `<body>\n${encabezado}`).replace(
   /((?:srcset)="[^"]*)/g,
   (attr) => attr.replace(/(^srcset="|,\s*)((?:img|videos)\/)/g, `$1${BASE}$2`),
 );
-writeFileSync(indice, html);
+writeFileSync(indice, seoDescargas(html));
 // El robots.txt del otro sitio no sirve dentro de una carpeta.
 rmSync(path.join(destino, "robots.txt"), { force: true });
 

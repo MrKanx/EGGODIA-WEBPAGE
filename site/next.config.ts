@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // Enlaces viejos o con .html terminan en la dirección limpia.
-    return [{ source: "/descargar/index.html", destination: "/descargar", permanent: true }];
+    return [{ source: "/descargar/index.html", destination: "/descargar/", permanent: true }];
   },
   async headers() {
     return [

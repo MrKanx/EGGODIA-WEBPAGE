@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Encabezado } from "@/components/encabezado";
 import { Portada } from "@/components/portada";
 import { ComoSeJuega } from "@/components/como-se-juega";
@@ -11,22 +12,12 @@ import { Comunidad } from "@/components/comunidad";
 import { Cierre } from "@/components/cierre";
 import { Pie } from "@/components/pie";
 import { TinteMundos } from "@/components/tinte-mundos";
+import { Preguntas } from "@/components/preguntas";
+import { DATOS_ESTRUCTURADOS } from "@/lib/seo";
 
-const datosEstructurados = {
-  "@context": "https://schema.org",
-  "@type": "VideoGame",
-  name: "Eggodia",
-  description:
-    "Juego de cartas de batalla por turnos, 1 contra 1, con tres carriles por lado, tropas de cinco mundos y un huevo que proteger.",
-  genre: ["Juego de cartas", "Estrategia"],
-  gamePlatform: "Android",
-  operatingSystem: "Android",
-  applicationCategory: "Game",
-  inLanguage: "es",
-  playMode: ["SinglePlayer", "MultiPlayer"],
-  url: "https://eggodia.com",
-  image: "https://eggodia.com/images/fondo.webp",
-  sameAs: ["https://www.instagram.com/eggodia_ec/"],
+// Solo la portada usa "/" como canónica; cada página legal declara la suya.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
 };
 
 export default function Inicio() {
@@ -34,7 +25,7 @@ export default function Inicio() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(DATOS_ESTRUCTURADOS).replace(/</g, "\\u003c") }}
       />
       <a
         href="#contenido"
@@ -53,6 +44,7 @@ export default function Inicio() {
         <Partida />
         <Modos />
         <Comunidad />
+        <Preguntas />
         <Cierre />
       </main>
       <Pie />

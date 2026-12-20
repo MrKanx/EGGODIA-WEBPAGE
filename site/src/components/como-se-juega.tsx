@@ -21,7 +21,7 @@ const PASOS = [
   {
     n: "3",
     titulo: "Rompe el huevo del rival",
-    texto: "Los dos huevos empiezan con 2000 de vida. Gana quien deje el del otro en cero.",
+    texto: "Los dos huevos empiezan con 2200 de vida. Gana quien deje el del otro en cero.",
   },
 ];
 
@@ -118,7 +118,7 @@ export function ComoSeJuega() {
             <Image src="/images/tronos/real-grande.webp" alt="" width={570} height={427} sizes="(min-width: 640px) 380px, 260px" className="h-auto w-full" />
           </div>
           <p className="absolute -right-2 top-6 rotate-6 rounded-lg border-[3px] border-tinta bg-corona px-4 py-2 text-center leading-none text-tinta shadow-[0_5px_0_var(--tinta)] sm:right-0">
-            <span className="block font-heading text-fluid-2xl font-bold tabular-nums">2000</span>
+            <span className="block font-heading text-fluid-2xl font-bold tabular-nums">2200</span>
             <span className="text-fluid-sm font-semibold">de vida</span>
           </p>
         </div>

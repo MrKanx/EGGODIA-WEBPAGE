@@ -491,6 +491,48 @@ html::-webkit-scrollbar-corner {
 .legal strong {
   color: var(--cascaron);
 }
+.legal h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.25rem;
+  color: var(--cascaron);
+  font-size: var(--text-fluid-lg);
+  font-weight: 700;
+}
+/* Tablas de la guía: en el celular se desplazan de lado en vez de apretar las columnas */
+.tabla-guia {
+  margin-top: 1rem;
+  overflow-x: auto;
+  border: 1px solid rgb(255 244 227 / 12%);
+  border-radius: 0.75rem;
+}
+.tabla-guia table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: var(--text-fluid-sm);
+  line-height: 1.5;
+}
+.tabla-guia th,
+.tabla-guia td {
+  padding: 0.625rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid rgb(255 244 227 / 10%);
+}
+.tabla-guia thead th {
+  border-top: 0;
+  color: var(--corona);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tabla-guia tbody th {
+  color: var(--cascaron);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tabla-guia td:nth-child(n + 3):not(:last-child) {
+  font-variant-numeric: tabular-nums;
+}
 
 /* Panel de pestaña que entra (mundos de Tropas) */
 @keyframes entra-panel {

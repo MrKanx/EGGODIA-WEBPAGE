@@ -6,6 +6,7 @@ const BASE = "https://eggodia.com";
 const PAGINAS: { ruta: string; cambio: string }[] = [
   { ruta: "/", cambio: "2026-12-20" },
   // Con barra final: Netlify manda /descargar a /descargar/ con un 301, y el sitemap solo debe tener URLs que den 200.
+  { ruta: "/guia", cambio: "2026-12-20" },
   { ruta: "/descargar/", cambio: "2026-12-10" },
   { ruta: "/privacidad", cambio: "2026-11-24" },
   { ruta: "/terminos", cambio: "2026-11-24" },

@@ -1,4 +1,5 @@
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Grieta } from "@/components/grieta";
 import { PREGUNTAS } from "@/lib/seo";
 
@@ -22,6 +23,14 @@ export function Preguntas() {
           <p data-revela className="mt-5 max-w-md text-fluid-lg text-muted-foreground">
             Lo que más nos preguntan antes de la primera partida.
           </p>
+          <Link
+            href="/guia"
+            data-revela
+            className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-acento underline-offset-4 transition-colors duration-150 ease-[var(--ease-out)] hover:underline"
+          >
+            Guía completa: reglas, tropas y ardides
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
 
         <div className="divide-y divide-cascaron/10 border-y border-cascaron/10">

@@ -120,6 +120,16 @@ apoyarse en ella y, si cambió, corregir la nota.
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+- **2026-12-20, más contexto del juego para Google y las IAs** (MrKanx: "hay pocos conceptos de eggodia… que busque
+  qué es eggodia o de qué trata o la mejor tropa… actualizar todos los cambios del repositorio de Eggodia").
+  - Datos al día con el juego del 2026-12-20 (70 commits nuevos): el huevo empieza con **2200** (`Huevo.cs`), no 2000;
+    turnos de habilidad nuevos (Dama 3, Dragón 2, Gólem 2, Soldado Real 2, Machi 2, Maguín 3, Calamar 2, Paperex 3,
+    Tanque 3, Campero 2); Granadero 180/500/75; textos de Ka-Bar, Veneno, Nuclear, Bloqueo, Fuerza, Robar, Calamar,
+    Dragón y Maguín como en sus `.tres`. Fuera el campo `elemento` de `datos.ts`.
+  - Página nueva `/guia` (reglas, castigos, mazo 3-3-2 y 6 ardides, las 18 tropas y los 12 ardides en tablas, la mejor
+    tropa, modos, tienda). `llms.txt` y `llms-full.txt` ahora salen de `src/lib/guia.ts` (rutas en `src/app/`).
+    Preguntas nuevas: duración de la partida y la mejor tropa. Enlace a la guía en la sección de preguntas.
+  - Probado: `pnpm build`, `pnpm lint`; `/guia` vista en Chrome a 1528 px. Sin ver en un celular.
 - **2026-12-20, SEO, Search Console y GEO** (MrKanx: auditar eggodia.com para Google y para las IAs, "si no es así solucionalo").
   - En Search Console la portada ya estaba indexada, pero sin canónica declarada y sin sitemap enviado.
   - `layout.tsx`: título "Eggodia: juego de cartas 1 contra 1 para Android", descripción nueva, `robots` con

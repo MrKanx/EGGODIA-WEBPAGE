@@ -5,9 +5,9 @@ import { useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, CONDICIONES } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
-const VIDA_INICIAL = 2000;
+const VIDA_INICIAL = 2200;
 
-// Valores de Frontend/reglas/Huevo.cs: una tropa que cae le cuesta al huevo su vida máxima,
+// Valores de Frontend/reglas/Huevo.cs: una tropa que cae le cuesta al huevo la vida de su carta,
 // salvo los colosos, que tienen castigo fijo.
 const CASTIGOS = [
   { que: "Cae tu Peón", cuanto: 150 },

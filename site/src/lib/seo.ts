@@ -3,7 +3,7 @@ import { CORREO, INSTAGRAM_URL } from "@/lib/datos";
 export const SITIO = "https://eggodia.com";
 
 /** La frase que responde "¿Qué es Eggodia?". Sale de la ficha de Google Play del juego (Despliegue/GOOGLE-PLAY.md).
- *  Se usa en la FAQ, el JSON-LD y, con las mismas ideas, en la meta description y en public/llms.txt. */
+ *  Se usa en la FAQ, el JSON-LD, la guía y llms.txt (src/lib/guia.ts). */
 export const QUE_ES =
   "Eggodia es un juego de cartas de batalla por turnos para Android, uno contra uno, en tres carriles: armas tu mazo con tropas y ardides, defiendes tu huevo y rompes el del rival.";
 
@@ -16,7 +16,12 @@ export const PREGUNTAS = [
   {
     pregunta: "¿Cómo se gana una partida de Eggodia?",
     respuesta:
-      "Los dos huevos empiezan con 2000 de vida. Cada turno tienes 3 de energía: poner tropas es gratis, y atacar, defender y usar ardides gasta energía. Gana quien deje el huevo del otro en cero.",
+      "Los dos huevos empiezan con 2200 de vida. Cada turno tienes 3 de energía: poner tropas es gratis, y atacar, defender y usar ardides gasta energía. Tu huevo pierde vida cuando cae una de tus tropas o si dejas un carril vacío. Gana quien deje el huevo del otro en cero.",
+  },
+  {
+    pregunta: "¿Cuánto dura una partida de Eggodia?",
+    respuesta:
+      "Tres minutos, con turnos de 20 segundos. Si se acaba el tiempo y ningún huevo se rompió, gana el que tenga más vida; si tienen la misma, es empate.",
   },
   {
     pregunta: "¿Eggodia es gratis?",
@@ -34,7 +39,12 @@ export const PREGUNTAS = [
   {
     pregunta: "¿Qué cartas hay en Eggodia?",
     respuesta:
-      "Tropas de cinco mundos (Ajedrez, Medieval, Pacífico, Papel y Toons) de tres tipos: Táctico, Asesino y Coloso. Además hay ardides como Fuerza, Veneno, Terremoto o la Nuclear. Un mazo lleva ocho tropas y seis ardides.",
+      "18 tropas de cinco mundos (Ajedrez, Medieval, Pacífico, Papel y Toons) de tres tipos: Táctico, Asesino y Coloso, y 12 ardides como Fuerza, Veneno, Terremoto o la Nuclear. Un mazo lleva 8 tropas (3 Tácticos, 3 Asesinos y 2 Colosos) y hasta 6 ardides. La lista completa está en eggodia.com/guia.",
+  },
+  {
+    pregunta: "¿Cuál es la mejor tropa de Eggodia?",
+    respuesta:
+      "Depende del rol que le falte a tu mazo. Paperex tiene el ataque (370) y la vida (840) más altos y un mordisco de 400 que atraviesa escudos, pero si cae tu huevo pierde 550. La Dama pega 500 a cualquier posición, el Tiburón se hace más fuerte cada turno y la Machi cura a todo tu equipo una vez por partida.",
   },
   {
     pregunta: "¿Cómo contacto al equipo de Eggodia?",

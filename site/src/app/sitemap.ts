@@ -5,7 +5,7 @@ const BASE = "https://eggodia.com";
 // Cambia la fecha cuando cambie el contenido de una página: Google usa lastModified, no changefreq ni priority.
 const PAGINAS: { ruta: string; cambio: string }[] = [
   { ruta: "/", cambio: "2026-12-20" },
-  // Con barra final: Netlify manda /descargar a /descargar/ con un 301, y el sitemap solo debe tener URLs que den 200.
+  // Con barra final: Cloudflare Pages manda /descargar a /descargar/ con un 308, y el sitemap solo debe tener URLs que den 200.
   { ruta: "/guia", cambio: "2026-12-20" },
   { ruta: "/guia/mejor-tropa", cambio: "2026-12-20" },
   { ruta: "/guia/tropas", cambio: "2026-12-20" },

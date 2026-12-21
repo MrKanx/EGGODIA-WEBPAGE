@@ -50,8 +50,12 @@ apoyarse en ella y, si cambió, corregir la nota.
     `../../DESCARGAS-EGGODIA`, que en Windows es la misma carpeta que `descargas-eggodia`.
   - **No editar `site/public/descargar/` a mano**: la próxima sincronización lo borra. Se cambia el otro repositorio y
     se sincroniza.
-- Las cabeceras de seguridad y la política de contenido (CSP) están en `site/next.config.ts`. Todo se sirve desde el
-  mismo sitio: nada de scripts, fuentes ni imágenes de otros dominios sin cambiar la CSP.
+- La página es estática: `output: "export"` en `site/next.config.ts`, sale en `site/out/`. Sin servidor: nada de
+  `cookies()`, `headers()`, optimización de imágenes (van con `unoptimized`) ni rutas dinámicas; las rutas que
+  devuelven texto (`llms.txt`, `sitemap.ts`, `robots.ts`) llevan `export const dynamic = "force-static"`.
+- Las cabeceras de seguridad, la política de contenido (CSP) y la caché están en `site/public/_headers`, y las
+  redirecciones en `site/public/_redirects` (formato de Cloudflare Pages; `next dev` no los lee). Todo se sirve desde
+  el mismo sitio: nada de scripts, fuentes ni imágenes de otros dominios sin cambiar la CSP.
 - `.agents/skills/` son guías del orquestador del equipo (Antigravity). No son parte de la página.
 
 ## Probar y publicar
@@ -59,11 +63,15 @@ apoyarse en ella y, si cambió, corregir la nota.
 - Desde la raíz: `pnpm install`, `pnpm build`, y `pnpm dev` para verla en `http://localhost:3000`.
   - En Windows, `pnpm install` deja `pnpm-lock.yaml` como cambiado solo por los fines de línea: no se sube, se
     devuelve con `git checkout -- pnpm-lock.yaml`.
-- **Netlify**, proyecto "eggodia" del equipo "eggodiasupport" (desde el 2026-12-20; antes estaba en el equipo
-  "Kankox"). Construye desde `site/` (`netlify.toml`: `pnpm run build`, Node 22 y el adaptador
-  `@netlify/plugin-nextjs`). Cada push a `main` publica. Si la construcción falla, Netlify deja la versión anterior.
-- **DNS en Cloudflare:** `eggodia.com` y `www` apuntan a Netlify en "solo DNS" (sin el proxy). `www` y `http://`
-  redirigen a `https://eggodia.com`. `api.eggodia.com` es del juego: no se cambia.
+- Para probarla como en producción (con `_headers` y `_redirects`): `pnpm build` y después, desde `site/`,
+  `npx wrangler pages dev out`.
+- **Cloudflare Pages** (desde el 2026-12-21; antes Netlify, que ponía el cartel "Powered by Netlify" en el plan
+  gratis), proyecto "eggodia" (`eggodia.pages.dev`), conectado a GitHub. Configuración en el panel: directorio
+  `site`, comando `pnpm run build`, salida `out`, variables `NODE_VERSION=22`, `PNPM_VERSION=11.10.0` y
+  `NEXT_TELEMETRY_DISABLED=1`. Cada push a `main` publica. Si la construcción falla, queda la versión anterior.
+- **DNS en Cloudflare:** `eggodia.com` y `www` son dominios del proyecto de Pages (CNAME a `eggodia.pages.dev`, con
+  el proxy). `www` redirige a `https://eggodia.com` con la regla "www a eggodia.com" (Rules → Redirect Rules) y
+  `http://` pasa a `https://` solo. `api.eggodia.com` es del juego: no se cambia.
 
 ## Lo que tiene que coincidir con el juego
 
@@ -97,7 +105,7 @@ apoyarse en ella y, si cambió, corregir la nota.
 - Hay contenido repetido: `/descargar` vuelve a contar lo que ya cuenta la portada (batalla, huevo, tienda, mazo),
   con otros videos, y en otro repositorio. Las páginas legales están en dos lugares (aquí y en `api.eggodia.com`).
   Falta que el equipo decida si `/descargar` se queda; se le propuso al usuario el 2026-12-10.
-- En Netlify, `https://eggodia.com/descargar` redirige (301) a `/descargar/`. Desde el 2026-12-20 los enlaces, el
+- `https://eggodia.com/descargar` redirige (308 en Cloudflare Pages) a `/descargar/`. Desde el 2026-12-20 los enlaces, el
   sitemap y la canónica usan `/descargar/` con la barra.
 - `/borrar-cuenta` no tiene el formulario (correo y contraseña) que sí tiene `api.eggodia.com/borrar-cuenta`: desde
   `eggodia.com` haría falta que el servidor del juego lo acepte (CORS) y cambiar la CSP. Por ahora explica cómo
@@ -109,20 +117,35 @@ apoyarse en ella y, si cambió, corregir la nota.
 - `site/README.md` es el de create-next-app, en inglés.
 - De vez en cuando, `pnpm audit` desde `site/` (el 2026-12-10 quedó en cero, ver el Historial).
 - `datos.ts` todavía guarda el `elemento` de cada tropa, aunque la página ya no lo muestra. Se puede borrar.
-- **Este repositorio tiene que seguir público** mientras Netlify esté en el plan gratis: con el repositorio privado,
-  Netlify solo construye los commits de un contribuidor y bloquea los demás ("Build failed: unrecognized Git
-  contributor"). Pasó el 2026-12-10 (ver el Historial). Para hacerlo privado hace falta Netlify Pro.
-- Netlify: cada deploy de producción que sale bien gasta 15 de los 300 créditos del plan gratis; si se acaban,
-  Netlify pausa los deploys del equipo hasta el mes siguiente (le pasó al equipo "Kankox" el 2026-12-20, ver el
-  Historial). Conviene juntar los cambios y subir menos veces.
-- En el equipo "Kankox" queda el proyecto viejo `eggodia-viejo`, sin dominio, de respaldo. Sigue conectado a este
-  repositorio: cuando vuelva a tener créditos construirá cada push, sin publicar en `eggodia.com`. Falta detener sus
-  builds (Project configuration → Build & deploy → Stop builds) o borrarlo, desde la cuenta de ese equipo.
+- El repositorio es público porque Netlify gratis no construía repositorios privados con varios contribuidores (pasó
+  el 2026-12-10). Cloudflare Pages no tiene esa limitación: si el equipo quiere hacerlo privado, primero hay que
+  probar que Pages siga construyendo.
+- Cloudflare Pages gratis: 500 construcciones por mes. Igual conviene juntar los cambios.
+- En Netlify, equipo "Kankox", queda el proyecto viejo `eggodia-viejo`, sin dominio. Sigue conectado a este
+  repositorio: falta borrarlo desde la cuenta de ese equipo (no se puede desde la de "eggodiasupport").
+- La app de Netlify sigue instalada en la cuenta de GitHub (MrKanx → Settings → Applications); se puede quitar cuando
+  ya no quede ningún proyecto de Netlify. `descarga.eggodia.com` todavía apunta a `descargaeggodia.netlify.app`, otro
+  proyecto de Netlify (no se tocó).
 
 ## Historial (lo más nuevo arriba)
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+- **2026-12-21, de Netlify a Cloudflare Pages** (MrKanx: "quitar el logo de Netlify… que no salga eso", "hazlo en
+  Cloudflare Pages", "haz que ya no funcione en Netlify, bórralo de ahí").
+  - El cartel "Powered by Netlify" lo ponía Netlify con su propio script (`/.netlify/scripts/hud`) en los proyectos
+    gratis nuevos; quitarlo pedía el plan pago.
+  - La página pasó a estática (`output: "export"`, imágenes `unoptimized`, sin `cacheComponents`, que no va con la
+    exportación y no se usaba), con `public/_headers` (la CSP y las cabeceras que antes estaban en `next.config.ts`)
+    y `public/_redirects`. Fuera `netlify.toml` y `@netlify/plugin-nextjs`.
+  - Cloudflare: la app "Cloudflare Workers and Pages" instalada en GitHub solo para este repositorio; proyecto de
+    Pages "eggodia"; `eggodia.com` y `www` agregados como dominios (los CNAME que iban a Netlify pasaron a
+    `eggodia.pages.dev`); regla de redirección de `www`. El proyecto "eggodia" de Netlify (equipo "eggodiasupport")
+    se borró.
+  - Probado: `pnpm build`, `pnpm lint`, `tsc`; con `wrangler pages dev`, todas las rutas, las cabeceras y la
+    navegación entre páginas en Chrome (72 imágenes, sin errores). En `https://eggodia.com`: las páginas, `llms*.txt`,
+    sitemap, robots, `app-ads.txt` (igual al del servidor) e IndexNow en 200; `www` y `http://` con 301 a
+    `https://eggodia.com`; CSP y HSTS; certificado de Google Trust Services; sin el script de Netlify.
 - **2026-12-20, una página por búsqueda** (MrKanx: "cuando la gente busque acerca de la mejor tropa de eggodia,
   hechizos o qué quieren saber del juego… salga el juego y la descripción").
   - La guía se partió en cuatro páginas, cada una con el título de lo que la gente busca (`GUIA_PAGINAS` en

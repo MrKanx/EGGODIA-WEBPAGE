@@ -1,5 +1,5 @@
 // Avisa a Bing (y a los buscadores que usan IndexNow) que las páginas de eggodia.com cambiaron.
-// Lee las direcciones del sitemap publicado. Usar después de que Netlify publique: `pnpm indexnow`.
+// Lee las direcciones del sitemap publicado. Usar después de que Cloudflare Pages publique: `pnpm indexnow`.
 // La clave no es secreta: IndexNow la pide pública, en un archivo .txt en la raíz del sitio (public/).
 import { readdirSync } from "node:fs";
 

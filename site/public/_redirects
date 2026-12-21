@@ -1,0 +1,2 @@
+# Redirecciones de Cloudflare Pages. www y http:// se mandan a https://eggodia.com desde Cloudflare.
+/descargar/index.html /descargar/ 301

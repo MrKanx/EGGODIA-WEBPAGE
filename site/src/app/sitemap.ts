@@ -16,6 +16,9 @@ const PAGINAS: { ruta: string; cambio: string }[] = [
   { ruta: "/borrar-cuenta", cambio: "2026-11-24" },
 ];
 
+// Se genera al compilar: la página se publica como archivos estáticos.
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGINAS.map(({ ruta, cambio }) => ({
     url: `${BASE}${ruta}`,

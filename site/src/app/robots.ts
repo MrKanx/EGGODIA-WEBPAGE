@@ -17,6 +17,9 @@ const BOTS = [
   "Applebot-Extended",
 ];
 
+// Se genera al compilar: la página se publica como archivos estáticos.
+export const dynamic = "force-static";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [

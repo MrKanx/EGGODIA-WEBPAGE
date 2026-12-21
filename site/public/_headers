@@ -1,0 +1,19 @@
+# Cabeceras de Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/).
+# Todo se sirve desde el mismo sitio: nada de scripts, fuentes ni imágenes de otros dominios sin cambiar la CSP.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Archivos con hash en el nombre: nunca cambian.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/descargar/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/descargar/img/*
+  Cache-Control: public, max-age=604800
+/descargar/videos/*
+  Cache-Control: public, max-age=604800

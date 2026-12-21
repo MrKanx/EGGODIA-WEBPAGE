@@ -123,6 +123,13 @@ apoyarse en ella y, si cambió, corregir la nota.
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+- **2026-12-20, Google y Bing al día** (MrKanx: "continúa lo de que las IAs tengan todo el conocimiento de eggodia y
+  que salga en Google Search Console").
+  - Search Console: indexación solicitada de `https://eggodia.com/guia` (no estaba en Google) y de la portada; sitemap
+    reenviado (en una propiedad de dominio hay que escribir la dirección entera).
+  - IndexNow (Bing, que alimenta la búsqueda de ChatGPT y Copilot): clave en `site/public/<clave>.txt` (es pública a
+    propósito) y `pnpm indexnow` desde `site/`, que manda las páginas del sitemap y los `llms*.txt`. Correrlo después
+    de cada publicación con cambios de texto.
 - **2026-12-20, eggodia.com pasó a otro equipo de Netlify** (MrKanx: "pasa el eggodia.com al nuevo netlify").
   - Equipo nuevo "eggodiasupport": proyecto importado de GitHub (`netlify.toml` sin cambios), pasado de privado a
     público (los proyectos nuevos empiezan privados), con el nombre `eggodia` y `eggodia.com` + `www`. Force HTTPS

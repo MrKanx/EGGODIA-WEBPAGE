@@ -124,8 +124,8 @@ apoyarse en ella y, si cambió, corregir la nota.
 - En Netlify, equipo "Kankox", queda el proyecto viejo `eggodia-viejo`, sin dominio. Sigue conectado a este
   repositorio: falta borrarlo desde la cuenta de ese equipo (no se puede desde la de "eggodiasupport").
 - La app de Netlify sigue instalada en la cuenta de GitHub (MrKanx → Settings → Applications); se puede quitar cuando
-  ya no quede ningún proyecto de Netlify. `descarga.eggodia.com` todavía apunta a `descargaeggodia.netlify.app`, otro
-  proyecto de Netlify (no se tocó).
+  ya no quede ningún proyecto de Netlify. El `netlify.toml` de `descargas-eggodia` ya no lo usa nadie: esa página se
+  publica solo copiada aquí, en `/descargar/`.
 
 ## Historial (lo más nuevo arriba)
 
@@ -146,6 +146,9 @@ pendiente. Lo pendiente va arriba, en "Estado y pendientes".
     navegación entre páginas en Chrome (72 imágenes, sin errores). En `https://eggodia.com`: las páginas, `llms*.txt`,
     sitemap, robots, `app-ads.txt` (igual al del servidor) e IndexNow en 200; `www` y `http://` con 301 a
     `https://eggodia.com`; CSP y HSTS; certificado de Google Trust Services; sin el script de Netlify.
+  - `descarga.eggodia.com` apuntaba a `descargaeggodia.netlify.app`, un proyecto de Netlify que ya no existía (daba
+    404, y un nombre libre de Netlify lo podía tomar otro). Ahora es CNAME a `eggodia.pages.dev` con el proxy y la
+    regla "descarga a eggodia.com/descargar" lo manda con 301 a `https://eggodia.com/descargar/`. Probado con curl.
 - **2026-12-20, una página por búsqueda** (MrKanx: "cuando la gente busque acerca de la mejor tropa de eggodia,
   hechizos o qué quieren saber del juego… salga el juego y la descripción").
   - La guía se partió en cuatro páginas, cada una con el título de lo que la gente busca (`GUIA_PAGINAS` en

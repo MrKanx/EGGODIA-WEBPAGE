@@ -59,7 +59,8 @@ apoyarse en ella y, si cambió, corregir la nota.
 - Desde la raíz: `pnpm install`, `pnpm build`, y `pnpm dev` para verla en `http://localhost:3000`.
   - En Windows, `pnpm install` deja `pnpm-lock.yaml` como cambiado solo por los fines de línea: no se sube, se
     devuelve con `git checkout -- pnpm-lock.yaml`.
-- **Netlify**, proyecto "eggodia". Construye desde `site/` (`netlify.toml`: `pnpm run build`, Node 22 y el adaptador
+- **Netlify**, proyecto "eggodia" del equipo "eggodiasupport" (desde el 2026-12-20; antes estaba en el equipo
+  "Kankox"). Construye desde `site/` (`netlify.toml`: `pnpm run build`, Node 22 y el adaptador
   `@netlify/plugin-nextjs`). Cada push a `main` publica. Si la construcción falla, Netlify deja la versión anterior.
 - **DNS en Cloudflare:** `eggodia.com` y `www` apuntan a Netlify en "solo DNS" (sin el proxy). `www` y `http://`
   redirigen a `https://eggodia.com`. `api.eggodia.com` es del juego: no se cambia.
@@ -111,15 +112,27 @@ apoyarse en ella y, si cambió, corregir la nota.
 - **Este repositorio tiene que seguir público** mientras Netlify esté en el plan gratis: con el repositorio privado,
   Netlify solo construye los commits de un contribuidor y bloquea los demás ("Build failed: unrecognized Git
   contributor"). Pasó el 2026-12-10 (ver el Historial). Para hacerlo privado hace falta Netlify Pro.
-- Netlify está en la cuenta del equipo "Kankox", con otros proyectos. El 2026-12-10 ya iba
-  por más del 75% de los créditos del mes. Cada deploy de producción que sale bien gasta 15 de los 300 créditos
-  del plan gratis; si se acaban, Netlify pausa todos los proyectos del equipo hasta el mes siguiente. Conviene
-  juntar los cambios y subir menos veces.
+- Netlify: cada deploy de producción que sale bien gasta 15 de los 300 créditos del plan gratis; si se acaban,
+  Netlify pausa los deploys del equipo hasta el mes siguiente (le pasó al equipo "Kankox" el 2026-12-20, ver el
+  Historial). Conviene juntar los cambios y subir menos veces.
+- En el equipo "Kankox" queda el proyecto viejo `eggodia-viejo`, sin dominio, de respaldo. Sigue conectado a este
+  repositorio: cuando vuelva a tener créditos construirá cada push, sin publicar en `eggodia.com`. Falta detener sus
+  builds (Project configuration → Build & deploy → Stop builds) o borrarlo, desde la cuenta de ese equipo.
 
 ## Historial (lo más nuevo arriba)
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+- **2026-12-20, eggodia.com pasó a otro equipo de Netlify** (MrKanx: "pasa el eggodia.com al nuevo netlify").
+  - Equipo nuevo "eggodiasupport": proyecto importado de GitHub (`netlify.toml` sin cambios), pasado de privado a
+    público (los proyectos nuevos empiezan privados), con el nombre `eggodia` y `eggodia.com` + `www`. Force HTTPS
+    encendido.
+  - Equipo viejo "Kankox": se quitó `eggodia.com` y el proyecto pasó a llamarse `eggodia-viejo`, para liberar
+    `eggodia.netlify.app` (el CNAME de `www` en Cloudflare apunta ahí). Cloudflare no se tocó.
+  - La página estuvo caída (404) unos minutos, entre quitar el dominio y agregarlo en el equipo nuevo.
+  - Probado en `https://eggodia.com`: portada con el 2200, `/guia`, `llms.txt`, `llms-full.txt`, sitemap, robots,
+    `/descargar/`, páginas legales, favicon e imagen para compartir en 200; `www` y `http://` redirigen con 301 a
+    `https://eggodia.com`; certificado de Let's Encrypt para los dos nombres; `app-ads.txt` igual al del servidor.
 - **2026-12-20, Netlify sin créditos** (MrKanx: "sale esto, arréglalo", con el aviso "Kankox is now running on
   operational credits"). El equipo (en Netlify su dirección es `teams/carlosjuradochiri`) gastó 306 de los 300
   créditos del período del 2 de diciembre al 1 de enero. Los deploys de producción están pausados: `395babe` quedó

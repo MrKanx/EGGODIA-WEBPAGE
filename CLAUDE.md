@@ -72,6 +72,9 @@ apoyarse en ella y, si cambió, corregir la nota.
 - **DNS en Cloudflare:** `eggodia.com` y `www` son dominios del proyecto de Pages (CNAME a `eggodia.pages.dev`, con
   el proxy). `www` redirige a `https://eggodia.com` con la regla "www a eggodia.com" (Rules → Redirect Rules) y
   `http://` pasa a `https://` solo. `api.eggodia.com` es del juego: no se cambia.
+- **Cloudflare no debe tocar el HTML:** "Email Address Obfuscation" (Security → Settings) va apagado; encendido
+  cambia el correo de contacto por "[email protected]" para Google y las IAs. En AI Crawl Control → Security todos los
+  bots están permitidos (no bloquear Googlebot, Bingbot, GPTBot, ClaudeBot, PerplexityBot…).
 
 ## Lo que tiene que coincidir con el juego
 
@@ -131,6 +134,15 @@ apoyarse en ella y, si cambió, corregir la nota.
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+- **2026-12-21, Google y las IAs después del cambio a Cloudflare** (MrKanx: "haz que Google Search Console vea esto y
+  que conozca más de Eggodia", "también haz para que las IAs conozcan más de Eggodia con lo que hicimos").
+  - Search Console: sitemap reenviado (ahora descubre las 9 páginas; antes 6); prueba en tiempo real de la portada
+    "La URL está disponible para Google" (servida por Cloudflare); indexación solicitada de la portada. `/descargar/`
+    ya estaba indexada.
+  - `pnpm indexnow`: 200 OK, 11 direcciones (Bing, que alimenta ChatGPT y Copilot).
+  - Cloudflare: estaba encendida "Email Address Obfuscation", que metía un script y escondía el correo de contacto
+    en el HTML ("[email protected]"); se apagó. AI Crawl Control: ningún bot bloqueado; Googlebot (7) y ClaudeBot (1)
+    ya entraron sin errores. "Crawler Hints" no se encendió: pide aceptar términos de Cloudflare.
 - **2026-12-21, de Netlify a Cloudflare Pages** (MrKanx: "quitar el logo de Netlify… que no salga eso", "hazlo en
   Cloudflare Pages", "haz que ya no funcione en Netlify, bórralo de ahí").
   - El cartel "Powered by Netlify" lo ponía Netlify con su propio script (`/.netlify/scripts/hud`) en los proyectos

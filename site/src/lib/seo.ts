@@ -39,12 +39,17 @@ export const PREGUNTAS = [
   {
     pregunta: "¿Qué cartas hay en Eggodia?",
     respuesta:
-      "18 tropas de cinco mundos (Ajedrez, Medieval, Pacífico, Papel y Toons) de tres tipos: Táctico, Asesino y Coloso, y 12 ardides como Fuerza, Veneno, Terremoto o la Nuclear. Un mazo lleva 8 tropas (3 Tácticos, 3 Asesinos y 2 Colosos) y hasta 6 ardides. La lista completa está en eggodia.com/guia.",
+      "18 tropas de cinco mundos (Ajedrez, Medieval, Pacífico, Papel y Toons) de tres tipos: Táctico, Asesino y Coloso, y 12 ardides como Fuerza, Veneno, Terremoto o la Nuclear. Un mazo lleva 8 tropas (3 Tácticos, 3 Asesinos y 2 Colosos) y hasta 6 ardides. Todas, con sus números, en eggodia.com/guia/tropas y eggodia.com/guia/ardides.",
+  },
+  {
+    pregunta: "¿Qué son los ardides o hechizos de Eggodia?",
+    respuesta:
+      "Son las cartas de hechizo del juego. Cuestan energía, puedes usar uno por turno y llevas hasta 6 en el mazo. Hay 12: unos castigan al rival, como la Nuclear, el Terremoto o el Veneno, y otros ayudan a tus tropas, como Milagro, Curación o Encebollado. Qué hace cada uno: eggodia.com/guia/ardides.",
   },
   {
     pregunta: "¿Cuál es la mejor tropa de Eggodia?",
     respuesta:
-      "Depende del rol que le falte a tu mazo. Paperex tiene el ataque (370) y la vida (840) más altos y un mordisco de 400 que atraviesa escudos, pero si cae tu huevo pierde 550. La Dama pega 500 a cualquier posición, el Tiburón se hace más fuerte cada turno y la Machi cura a todo tu equipo una vez por partida.",
+      "Depende del rol que le falte a tu mazo. Paperex tiene el ataque (370) y la vida (840) más altos y un mordisco de 400 que atraviesa escudos, pero si cae tu huevo pierde 550. La Dama pega 500 a cualquier posición, el Tiburón se hace más fuerte cada turno y la Machi cura a todo tu equipo una vez por partida. La respuesta completa está en eggodia.com/guia/mejor-tropa.",
   },
   {
     pregunta: "¿Cómo contacto al equipo de Eggodia?",

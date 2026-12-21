@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { GuiaEnlaces, JsonLd } from "@/components/guia-enlaces";
 import { PaginaLegal } from "@/components/pagina-legal";
 import { ARDIDES, ESCENARIOS, HUEVOS, MUNDOS, TRONOS } from "@/lib/datos";
 import {
@@ -11,42 +12,23 @@ import {
   SEGUNDOS_TURNO,
   TODAS_LAS_TROPAS,
   VIDA_HUEVO,
-  desbloqueoTexto,
+  datosGuia,
+  paginaGuia,
 } from "@/lib/guia";
-import { QUE_ES, SITIO } from "@/lib/seo";
+import { QUE_ES } from "@/lib/seo";
 
-const ACTUALIZADA = "2026-12-20";
-const DESCRIPCION = `Cómo se juega Eggodia: reglas, energía y castigos del huevo, cómo armar el mazo, las ${TODAS_LAS_TROPAS.length} tropas con su ataque, escudo, vida y habilidad, los ${ARDIDES.length} ardides y cuál tropa elegir.`;
+const PAGINA = paginaGuia("/guia");
 
 export const metadata: Metadata = {
-  title: { absolute: "Guía de Eggodia: reglas, tropas y ardides" },
-  description: DESCRIPCION,
+  title: { absolute: PAGINA.titulo },
+  description: PAGINA.descripcion,
   alternates: { canonical: "/guia" },
-};
-
-const datosEstructurados = {
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "@id": `${SITIO}/guia#guia`,
-  headline: "Guía de Eggodia: reglas, tropas y ardides",
-  description: DESCRIPCION,
-  inLanguage: "es",
-  url: `${SITIO}/guia`,
-  image: `${SITIO}/images/og-eggodia.jpg`,
-  dateModified: ACTUALIZADA,
-  author: { "@id": `${SITIO}/#organizacion` },
-  publisher: { "@id": `${SITIO}/#organizacion` },
-  about: { "@id": `${SITIO}/#juego` },
-  isPartOf: { "@id": `${SITIO}/#sitio` },
 };
 
 export default function Guia() {
   return (
-    <PaginaLegal titulo="Guía de Eggodia: reglas, tropas y ardides" fecha={false}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(datosEstructurados).replace(/</g, "\\u003c") }}
-      />
+    <PaginaLegal titulo={PAGINA.titulo} fecha={false}>
+      <JsonLd datos={datosGuia("/guia")} />
       <p>{QUE_ES}</p>
       <p>
         Aquí está todo lo que necesitas para tu primera partida y para armar un buen mazo. Los números salen del juego y
@@ -112,71 +94,23 @@ export default function Guia() {
 
       <h2>Las {TODAS_LAS_TROPAS.length} tropas</h2>
       <p>
-        Ataque, escudo y vida de cada tropa, y en cuántos turnos está lista su habilidad. Las tropas vienen de cinco
-        mundos.
+        Las tropas vienen de cinco mundos ({MUNDOS.map((m) => m.nombre).join(", ")}) y son de tres tipos: Tácticos,
+        Asesinos y Colosos. Cada una tiene ataque, escudo, vida y una habilidad que se activa cuando sobrevive unos turnos.
+        Todas, con sus números: <Link href="/guia/tropas">las {TODAS_LAS_TROPAS.length} tropas de Eggodia</Link>.
       </p>
-      {MUNDOS.map((m) => (
-        <section key={m.id} aria-labelledby={`mundo-${m.id}`}>
-          <h3 id={`mundo-${m.id}`}>{m.nombre}</h3>
-          <p>{m.lema}</p>
-          <div className="tabla-guia">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Tropa</th>
-                  <th scope="col">Tipo</th>
-                  <th scope="col">Ataque</th>
-                  <th scope="col">Escudo</th>
-                  <th scope="col">Vida</th>
-                  <th scope="col">Habilidad</th>
-                </tr>
-              </thead>
-              <tbody>
-                {m.tropas.map((t) => (
-                  <tr key={t.id}>
-                    <th scope="row">{t.nombre}</th>
-                    <td>{t.tipo}</td>
-                    <td>{t.ataque}</td>
-                    <td>{t.escudo}</td>
-                    <td>{t.vida}</td>
-                    <td>
-                      {t.habilidad} <span className="text-muted-foreground">({desbloqueoTexto(t)})</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      ))}
 
-      <h2>Los {ARDIDES.length} ardides</h2>
-      <p>Cartas de apoyo que cuestan energía. Unas ayudan a tus tropas y otras castigan a las del rival.</p>
-      <div className="tabla-guia">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Ardid</th>
-              <th scope="col">Energía</th>
-              <th scope="col">Qué hace</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ARDIDES.map((a) => (
-              <tr key={a.id}>
-                <th scope="row">{a.nombre}</th>
-                <td>{a.costo}</td>
-                <td>{a.efecto}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <h2>Los {ARDIDES.length} ardides (hechizos)</h2>
+      <p>
+        Los ardides son las cartas de hechizo: cuestan energía y puedes usar uno por turno. Son{" "}
+        {ARDIDES.map((a) => a.nombre).join(", ")}. Qué hace cada uno:{" "}
+        <Link href="/guia/ardides">los ardides de Eggodia</Link>.
+      </p>
 
       <h2>¿Cuál es la mejor tropa de Eggodia?</h2>
-      {MEJOR_TROPA.map((p) => (
-        <p key={p}>{p}</p>
-      ))}
+      <p>
+        {MEJOR_TROPA[0]} La respuesta completa, con las más fuertes por número y las mejores de cada tipo:{" "}
+        <Link href="/guia/mejor-tropa">cuál es la mejor tropa de Eggodia</Link>.
+      </p>
 
       <h2>Modos de juego</h2>
       <ul>
@@ -215,9 +149,7 @@ export default function Guia() {
         <li>Tronos: {TRONOS.map((t) => t.nombre).join(", ")}.</li>
       </ul>
 
-      <p className="mt-10">
-        <Link href="/#preguntas">Preguntas frecuentes</Link> · <Link href="/">Volver a la portada</Link>
-      </p>
+      <GuiaEnlaces actual="/guia" />
     </PaginaLegal>
   );
 }

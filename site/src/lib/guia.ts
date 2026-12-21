@@ -28,6 +28,84 @@ export const RECORDS = {
   vida: mayor("vida"),
 };
 
+/** Fecha de los datos de la guía: va en el JSON-LD (dateModified) y en el sitemap. */
+export const GUIA_ACTUALIZADA = "2026-12-20";
+
+/** Las páginas de la guía. Cada una responde una búsqueda: el título es lo que la gente escribe en Google. */
+export const GUIA_PAGINAS = [
+  {
+    ruta: "/guia",
+    titulo: "Guía de Eggodia: reglas y cómo se juega",
+    corto: "Reglas y cómo se juega",
+    descripcion: `Cómo se juega Eggodia: el huevo de ${VIDA_HUEVO} de vida, la energía, los turnos, los castigos, cómo armar el mazo, los modos de juego y la tienda.`,
+  },
+  {
+    ruta: "/guia/mejor-tropa",
+    titulo: "¿Cuál es la mejor tropa de Eggodia?",
+    corto: "La mejor tropa",
+    descripcion: `La mejor tropa de Eggodia según lo que le falta a tu mazo: las más fuertes por ataque, vida y escudo, las habilidades que más daño hacen y las mejores de cada tipo (Táctico, Asesino y Coloso).`,
+  },
+  {
+    ruta: "/guia/tropas",
+    titulo: `Tropas de Eggodia: las ${TODAS_LAS_TROPAS.length}, con su ataque, escudo, vida y habilidad`,
+    corto: `Las ${TODAS_LAS_TROPAS.length} tropas`,
+    descripcion: `Las ${TODAS_LAS_TROPAS.length} tropas de Eggodia de los cinco mundos (${MUNDOS.map((m) => m.nombre).join(", ")}): tipo, ataque, escudo, vida, habilidad y en cuántos turnos está lista.`,
+  },
+  {
+    ruta: "/guia/ardides",
+    titulo: `Ardides de Eggodia: los ${ARDIDES.length} hechizos y qué hace cada uno`,
+    corto: `Los ${ARDIDES.length} ardides (hechizos)`,
+    descripcion: `Los ${ARDIDES.length} ardides de Eggodia, las cartas de hechizo del juego: cuánta energía cuesta cada uno, qué hace y cómo elegir los 6 de tu mazo.`,
+  },
+] as const;
+
+export type RutaGuia = (typeof GUIA_PAGINAS)[number]["ruta"];
+export const paginaGuia = (ruta: RutaGuia) => GUIA_PAGINAS.find((p) => p.ruta === ruta)!;
+
+/** JSON-LD de una página de la guía: artículo + migas de pan, enlazado al juego y al sitio de la portada. */
+export function datosGuia(ruta: RutaGuia) {
+  const p = paginaGuia(ruta);
+  const url = `${SITIO}${ruta}`;
+  const migas = [
+    { nombre: "Eggodia", url: `${SITIO}/` },
+    { nombre: "Guía", url: `${SITIO}/guia` },
+    ...(ruta === "/guia" ? [] : [{ nombre: p.corto, url }]),
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#articulo`,
+        headline: p.titulo,
+        description: p.descripcion,
+        inLanguage: "es",
+        url,
+        mainEntityOfPage: url,
+        image: `${SITIO}/images/og-eggodia.jpg`,
+        dateModified: GUIA_ACTUALIZADA,
+        author: { "@id": `${SITIO}/#organizacion` },
+        publisher: { "@id": `${SITIO}/#organizacion` },
+        about: { "@id": `${SITIO}/#juego` },
+        isPartOf: { "@id": `${SITIO}/#sitio` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: migas.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.nombre, item: m.url })),
+      },
+    ],
+  };
+}
+
+/** Habilidades que hacen daño directo, de mayor a menor (números de las cartas en datos.ts). */
+export const HABILIDADES_DE_DANO = [
+  { tropa: "Dama", dano: 500, texto: "a cualquier posición del tablero" },
+  { tropa: "Paperex", dano: 400, texto: "daño verdadero que atraviesa escudos y muros" },
+  { tropa: "Granadero", dano: 350, texto: "misil vertical de daño fijo" },
+  { tropa: "Dragón de Flama", dano: 320, texto: "más una quemadura de 12 cada 2 segundos durante 10 segundos" },
+  { tropa: "Soldado Real", dano: 300, texto: "de contraataque fijo si lo atacan mientras se cubre" },
+];
+
 export const desbloqueoTexto = (t: Tropa) =>
   t.desbloqueo === null ? "pasiva" : t.desbloqueo === 0 ? "desde que entra" : `${t.desbloqueo} turnos`;
 
@@ -46,7 +124,10 @@ export function textoLlms(): string {
 
 > ${QUE_ES} Sitio oficial: ${SITIO}
 
-Guía completa con todas las tropas, ardides y reglas: ${SITIO}/guia
+Guía del juego: ${SITIO}/guia
+La mejor tropa: ${SITIO}/guia/mejor-tropa
+Las ${TODAS_LAS_TROPAS.length} tropas: ${SITIO}/guia/tropas
+Los ${ARDIDES.length} ardides (hechizos): ${SITIO}/guia/ardides
 Versión larga para IAs: ${SITIO}/llms-full.txt
 
 ## Datos clave
@@ -67,13 +148,14 @@ Versión larga para IAs: ${SITIO}/llms-full.txt
 - Cada turno dura ${SEGUNDOS_TURNO} segundos y tienes ${ENERGIA_POR_TURNO} de energía. Poner tropas es gratis; atacar, defender y usar ardides gasta energía.
 - El huevo pierde vida cuando muere una tropa de su lado y por cada carril vacío al cambiar de turno (${CASTIGO_CARRIL_VACIO} por carril).
 - Mazo: 8 tropas (3 Tácticos, 3 Asesinos y 2 Colosos) y hasta 6 ardides.
+- Ardides: las cartas de hechizo del juego (en la tienda, "Ardides y hechizos"). Cuestan energía y se usa uno por turno.
 - ${TODAS_LAS_TROPAS.length} tropas de cinco mundos (${MUNDOS.map((m) => m.nombre).join(", ")}) y ${ARDIDES.length} ardides.
 - Modos: Práctica (contra la computadora), Batalla (en línea, con ranking) y Amigos (duelos).
 
 ## Páginas
 
 - [Inicio](${SITIO}/): qué es Eggodia, cómo se juega, tropas, ardides, escenarios, modos y preguntas frecuentes
-- [Guía del juego](${SITIO}/guia): reglas completas, las ${TODAS_LAS_TROPAS.length} tropas con sus números, los ${ARDIDES.length} ardides y cuál tropa elegir
+${GUIA_PAGINAS.map((p) => `- [${p.titulo}](${SITIO}${p.ruta}): ${p.descripcion}`).join("\n")}
 - [Descargar](${SITIO}/descargar/): página de descarga (Google Play, próximamente)
 - [Política de privacidad](${SITIO}/privacidad)
 - [Términos de uso](${SITIO}/terminos)
@@ -134,6 +216,12 @@ ${ardides}
 ## ¿Cuál es la mejor tropa de Eggodia?
 
 ${MEJOR_TROPA.join("\n\n")}
+
+Las habilidades que más daño hacen:
+
+${HABILIDADES_DE_DANO.map((h, i) => `${i + 1}. ${h.tropa}: ${h.dano} de daño, ${h.texto}.`).join("\n")}
+
+Más en ${SITIO}/guia/mejor-tropa
 
 ## Escenarios
 

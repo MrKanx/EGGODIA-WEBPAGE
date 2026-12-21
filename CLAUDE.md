@@ -123,6 +123,16 @@ apoyarse en ella y, si cambió, corregir la nota.
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+- **2026-12-20, una página por búsqueda** (MrKanx: "cuando la gente busque acerca de la mejor tropa de eggodia,
+  hechizos o qué quieren saber del juego… salga el juego y la descripción").
+  - La guía se partió en cuatro páginas, cada una con el título de lo que la gente busca (`GUIA_PAGINAS` en
+    `src/lib/guia.ts`): `/guia` (reglas y cómo se juega), `/guia/mejor-tropa`, `/guia/tropas` y `/guia/ardides`.
+    Cada una con JSON-LD `Article` + `BreadcrumbList` (`datosGuia`) y enlaces a las demás (`guia-enlaces.tsx`).
+  - "Hechizos": el juego también los llama así (la tienda dice "ARDIDES Y HECHIZOS", `Tienda.Guia.cs`), y solo se usa
+    uno por turno (`_hechizoUsadoEsteTurno`, `Campo1.cs`). Pregunta nueva: "¿Qué son los ardides o hechizos de Eggodia?".
+  - Sitemap, `llms.txt` y `llms-full.txt` con las páginas nuevas. En `globals.css`, `.legal`: espacio entre una lista
+    o una tabla y el párrafo que sigue.
+  - Probado: `pnpm build`, `pnpm lint`; las cuatro páginas en Chrome a 1488 px (no a ancho de celular).
 - **2026-12-20, Google y Bing al día** (MrKanx: "continúa lo de que las IAs tengan todo el conocimiento de eggodia y
   que salga en Google Search Console").
   - Search Console: indexación solicitada de `https://eggodia.com/guia` (no estaba en Google) y de la portada; sitemap

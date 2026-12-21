@@ -469,7 +469,9 @@ html::-webkit-scrollbar-corner {
   font-size: var(--text-fluid-xl);
   font-weight: 700;
 }
-.legal p + p {
+.legal p + p,
+.legal ul + p,
+.legal .tabla-guia + p {
   margin-top: 0.9rem;
 }
 .legal ul {

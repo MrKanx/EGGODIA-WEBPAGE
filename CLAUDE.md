@@ -120,6 +120,11 @@ apoyarse en ella y, si cambió, corregir la nota.
 
 Al terminar cada pedido se anota aquí, corto: quién lo pidió y con qué palabras, qué se hizo, qué se probó y qué quedó
 pendiente. Lo pendiente va arriba, en "Estado y pendientes".
+- **2026-12-20, Netlify sin créditos** (MrKanx: "sale esto, arréglalo", con el aviso "Kankox is now running on
+  operational credits"). El equipo (en Netlify su dirección es `teams/carlosjuradochiri`) gastó 306 de los 300
+  créditos del período del 2 de diciembre al 1 de enero. Los deploys de producción están pausados: `395babe` quedó
+  "Skipped" y `https://eggodia.com` sigue en `202088c`. La página no se cae. Se reanuda el 2 de enero de 2027 o si se
+  sube de plan; después hay que hacer "Trigger deploy" (o un push), porque los deploys omitidos no se repiten solos.
 - **2026-12-20, más contexto del juego para Google y las IAs** (MrKanx: "hay pocos conceptos de eggodia… que busque
   qué es eggodia o de qué trata o la mejor tropa… actualizar todos los cambios del repositorio de Eggodia").
   - Datos al día con el juego del 2026-12-20 (70 commits nuevos): el huevo empieza con **2200** (`Huevo.cs`), no 2000;
